@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>WhatsApp automation reel</title>
+<!-- Ye poori video ek HTML page hai: render.py har frame ke liye seek(t) chalata hai aur screenshot leta hai (video code se bani hai, AI video model se nahi).
+     Timing build_audio.py ki timeline.json se aati hai (window.TL), isliye har animation awaaz ke phrase se sync rehti hai.
+     Style guide: agent/docs/REEL_STYLE_GUIDE.md. Product text English/Hindi, comments Hinglish. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;700;800&family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#070B18; --ink:#FFFFFF; --mut:#8D96B0; --green:#25D366; --amber:#FFB020; --red:#FF5A5F; --card:#121A33; --line:#222C4D; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--bg); }
+  body { font-family:'Noto Sans Devanagari','Inter','Nirmala UI','Segoe UI',sans-serif; color:var(--ink); }
+  #stage { position:relative; width:1080px; height:1920px; overflow:hidden;
+    background:
+      radial-gradient(900px 700px at 50% 22%, rgba(80,70,255,.20), transparent 70%),
+      radial-gradient(800px 600px at 0% 100%, rgba(37,211,102,.10), transparent 70%),
+      var(--bg); }
+  .sc { position:absolute; inset:0; }
+  .it { position:absolute; will-change:transform,opacity,filter; }
+  .tag { position:absolute; left:54px; top:58px; font:500 28px 'JetBrains Mono',monospace; color:var(--mut); letter-spacing:.5px; }
+  .tag i { display:inline-block; width:16px; height:16px; border-radius:50%; background:var(--red); margin-right:12px; vertical-align:-1px; }
+  .foot { position:absolute; left:50%; top:1706px; transform:translateX(-50%); padding:14px 34px; border-radius:40px; background:rgba(37,211,102,.14); border:2px solid rgba(37,211,102,.55); font:700 30px 'Inter',sans-serif; color:#C9F8DA; white-space:nowrap; }
+  .h1 { font-weight:800; font-size:112px; line-height:1.18; text-align:center; width:1000px; left:40px; letter-spacing:-1px; }
+  .h2 { font-weight:700; font-size:78px; line-height:1.25; text-align:center; width:1000px; left:40px; }
+  .amb { color:var(--amber); } .grn { color:var(--green); } .red { color:var(--red); } .mut { color:var(--mut); }
+  /* phone / chat */
+  .phone { left:150px; width:780px; border-radius:76px; background:#ECE5DD; border:14px solid #1B2347; box-shadow:0 40px 120px rgba(0,0,0,.55); overflow:hidden; }
+  .phone .bar { height:112px; background:#075E54; color:#fff; display:flex; align-items:center; gap:20px; padding:0 30px; font:700 34px 'Inter','Noto Sans Devanagari',sans-serif; }
+  .phone .av { width:62px; height:62px; border-radius:50%; background:#C7D3D1; color:#075E54; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:32px; }
+  .phone .on { font:500 24px 'Inter'; color:#B8E6DC; display:block; }
+  .b { position:absolute; max-width:580px; padding:22px 30px; border-radius:28px; font:500 38px/1.3 'Noto Sans Devanagari','Inter',sans-serif; color:#111; box-shadow:0 2px 6px rgba(0,0,0,.12); }
+  .b.in { background:#fff; border-top-left-radius:6px; left:24px; }
+  .b.out { background:#DCF8C6; border-top-right-radius:6px; right:24px; }
+  .b small { display:block; text-align:right; font:500 22px 'Inter'; color:#667; margin-top:6px; }
+  .pdf { display:flex; align-items:center; gap:16px; background:#F3F3F3; border-radius:16px; padding:14px 18px; margin-top:10px; font:700 28px 'Inter'; color:#222; }
+  .pdf b { background:#E5484D; color:#fff; border-radius:8px; padding:8px 10px; font-size:22px; }
+  .chip { display:inline-block; padding:8px 20px; margin:8px 8px 0 0; border:2px solid #25A244; border-radius:30px; font:700 28px 'Inter','Noto Sans Devanagari',sans-serif; color:#0B6B2F; background:#fff; }
+  /* cards */
+  .card { background:var(--card); border:2px solid var(--line); border-radius:40px; }
+  .pill { border-radius:60px; padding:20px 44px; font:800 60px 'Noto Sans Devanagari','Inter',sans-serif; }
+  .ex { font:700 24px 'Inter'; letter-spacing:1px; color:#FFD27A; background:rgba(255,176,32,.14); border:2px solid rgba(255,176,32,.5); border-radius:30px; padding:6px 20px; }
+  .row { position:absolute; left:28px; right:28px; height:128px; border-radius:28px; background:#0D1430; border:2px solid var(--line); display:flex; align-items:center; padding:0 28px; gap:24px; font:700 40px 'Inter'; }
+  .row .a { width:72px; height:72px; border-radius:50%; background:#26305A; display:flex; align-items:center; justify-content:center; font-size:34px; }
+  .row .n { flex:1; } .row .n s { display:block; text-decoration:none; font:500 26px 'Inter'; color:var(--mut); }
+  .row .t { padding:8px 22px; border-radius:24px; font-size:30px; background:#26305A; color:#C9D2F5; }
+  .row.hot { border-color:rgba(255,90,95,.7); } .row .t.hot { background:rgba(255,90,95,.2); color:#FF9A9D; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="tag"><i></i>REC &nbsp;reel.html &nbsp;<span id="clk">00:00</span></div>
+  <div class="foot">IV Infotech · Mehsana, Gujarat</div>
+</div>
+<script>
+// ---------- engine ----------
+const TL = window.TL || {"phrases":[],"scenes":[],"total":43};
+const C = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const EO = x=>1-Math.pow(1-x,3);
+const EB = x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const stage = document.getElementById('stage');
+const items = [], dyn = [];
+const S = id => TL.scenes.find(s=>s.id===id);
+const P = i => TL.phrases[i].start;
+const PE = i => TL.phrases[i].start + TL.phrases[i].dur;
+
+function scene(id){
+  const el = document.createElement('div'); el.className='sc'; stage.insertBefore(el, document.querySelector('.foot'));
+  return {el, id, s:S(id)};
+}
+// add(scene, html, {a, b, kind, css, cls, din})  a/b = absolute seconds. b default = scene end + 0.1 (fade-out covers the 0.3 s gap)
+function add(sc, html, o){
+  const el = document.createElement('div'); el.className = 'it ' + (o.cls||''); if(o.css) el.style.cssText = o.css; el.innerHTML = html; sc.el.appendChild(el);
+  const it = {el, a:o.a, b:(o.b===undefined? sc.s.end+0.1 : o.b), kind:o.kind||'rise', din:o.din||0.5};
+  items.push(it); return it;
+}
+function applyItem(it, t){
+  const pin = C((t-it.a)/it.din), pout = C((t-it.b)/0.28);
+  const ein = it.kind==='pop' ? EB(pin) : EO(pin);
+  const op = EO(pin) * (1-pout);
+  let tf = '';
+  if(it.kind==='pop') tf = `scale(${0.82+0.18*ein})`;
+  else if(it.kind==='rise') tf = `translateY(${(1-ein)*46}px)`;
+  else if(it.kind==='left') tf = `translateX(${(1-ein)*-70}px)`;
+  else if(it.kind==='right') tf = `translateX(${(1-ein)*70}px)`;
+  const blur = (1-EO(pin))*10 + pout*8;
+  it.el.style.opacity = op.toFixed(3);
+  it.el.style.transform = tf;
+  it.el.style.filter = blur>0.2 ? `blur(${blur.toFixed(1)}px)` : 'none';
+  it.el.style.visibility = op<0.004 ? 'hidden' : 'visible';
+}
+const fmt = t => { const s=Math.floor(t); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); };
+
+// ---------- SCENE 1: hook (phrases 0,1,2) ----------
+(function(){
+  const sc = scene('hook');
+  const a0=P(0), a1=P(1), a2=P(2);
+  add(sc, `<div style="font:500 40px 'Inter';color:#8D96B0;text-align:center;letter-spacing:3px">WHATSAPP ENQUIRY</div>`, {a:a0, css:'left:40px;width:1000px;top:250px'});
+  const clock = add(sc, `<div id="clock" style="font-weight:800;font-size:190px;line-height:1.1;text-align:center;letter-spacing:-2px">रात 11:04</div>`, {a:a0+0.1, kind:'pop', css:'left:40px;width:1000px;top:320px'});
+  add(sc, `<div class="b in" id="hb1" style="position:relative;left:0;max-width:640px;font-size:44px;padding:28px 34px">Hi, details चाहिए<small>11:04 PM</small></div>`, {a:a0+1.9, kind:'left', css:'left:80px;top:760px'});
+  add(sc, `<div style="font:700 50px 'Noto Sans Devanagari';color:#FF9A9D;text-align:center;background:rgba(255,90,95,.14);border:2px solid rgba(255,90,95,.5);border-radius:50px;padding:16px 44px">11 घंटे बाद</div>`, {a:a1+0.25, kind:'pop', css:'left:340px;top:1010px'});
+  add(sc, `<div class="b out" style="position:relative;right:0;max-width:640px;font-size:44px;padding:28px 34px">Hello! Details ये रहे<small>10:15 AM ✓✓</small></div>`, {a:a1+0.5, kind:'right', css:'right:80px;top:1190px'});
+  add(sc, `<div style="display:flex;align-items:center;gap:26px;padding:28px 38px" class="card"><div style="width:84px;height:84px;border-radius:50%;background:#3A2A57;display:flex;align-items:center;justify-content:center;font-size:44px">?</div><div style="font:700 44px/1.3 'Noto Sans Devanagari'">Customer अब किसी<br>और से बात कर रहा है</div></div>`, {a:a2+0.15, kind:'pop', css:'left:120px;width:840px;top:1400px'});
+  dyn.push(t=>{ const c=document.getElementById('clock'); if(c) c.innerHTML = t<a1 ? 'रात 11:04' : '<span class="amb">सुबह 10:15</span>'; const h=document.getElementById('hb1'); if(h) h.style.opacity = t>a2+0.1 ? 0.35 : 1; });
+})();
+
+// ---------- SCENE 2: promise (phrase 3) ----------
+(function(){
+  const sc = scene('promise'); const a=P(3), d=TL.phrases[3].dur;
+  add(sc, `<div class="h2">अब हर enquiry को</div>`, {a:a, css:'top:250px'});
+  add(sc, `<svg width="720" height="720" viewBox="0 0 720 720"><circle cx="360" cy="360" r="330" fill="none" stroke="#1D2850" stroke-width="24"/><circle id="ring" cx="360" cy="360" r="330" fill="none" stroke="#FFB020" stroke-width="24" stroke-linecap="round" stroke-dasharray="2073" stroke-dashoffset="2073" transform="rotate(-90 360 360)"/></svg>`, {a:a+0.15, kind:'pop', css:'left:180px;top:400px'});
+  add(sc, `<div style="text-align:center;width:720px;line-height:1.1"><div style="font:700 56px 'Noto Sans Devanagari';color:#C9D2F5">लगभग</div><div class="amb" style="font:800 168px 'Noto Sans Devanagari';letter-spacing:-3px">1 मिनट</div></div>`, {a:a+0.9, kind:'pop', css:'left:180px;top:620px'});
+  add(sc, `<div class="h2">में <span class="grn">automatic</span><br>WhatsApp reply</div>`, {a:a+2.3, css:'top:1180px'});
+  add(sc, `<div style="display:flex;align-items:center;justify-content:center;gap:22px;font:700 34px 'Inter'"><span style="padding:12px 24px;border-radius:30px;background:#1A2346">Enquiry · 11:04 PM</span><span class="mut">→</span><span style="padding:12px 24px;border-radius:30px;background:rgba(37,211,102,.18);color:#9DF0BD">Reply · 11:05 PM ✓</span></div>`, {a:a+3.1, css:'left:20px;width:1040px;top:1500px'});
+  dyn.push(t=>{ const r=document.getElementById('ring'); if(r) r.setAttribute('stroke-dashoffset', (2073*(1-C((t-(a+0.3))/(d-0.5)))).toFixed(1)); });
+})();
+
+// ---------- SCENE 3: how (phrases 4,5,6) ----------
+(function(){
+  const sc = scene('how'); const p4=P(4), p5=P(5), p6=P(6);
+  const heads = [
+    [p4, p5, `Reply में<br><span class="grn">details</span> भेजता है`],
+    [p5, p6, `<span class="amb">तीन छोटे सवाल</span><br>पूछता है`],
+    [p6, S('how').end+0.1, `<span class="grn">Visit / appointment</span><br>का time तय`],
+  ];
+  heads.forEach(h => add(sc, `<div class="h1" style="font-size:92px">${h[2]}</div>`, {a:h[0], b:h[1]+0.05, css:'top:190px'}));
+  const ph = add(sc, `<div class="bar"><div class="av">IV</div><div>Your business<span class="on">online</span></div></div>
+    <div style="position:relative;height:1000px">
+      <div class="b in" style="top:30px">Hi, details चाहिए<small>11:04 PM</small></div>
+      <div class="b out" id="r1" style="top:160px;width:560px">Thank you! ये रहा brochure<div class="pdf"><b>PDF</b>Details.pdf</div><small>11:05 PM ✓✓</small></div>
+      <div class="b out" id="r2" style="top:450px;width:580px">1. Budget क्या है?<br>2. कौन सा size?<br>3. Visit का time?<div id="chips"><span class="chip">Budget</span><span class="chip">Size</span><span class="chip">Time</span></div></div>
+      <div class="b out" id="r3" style="top:810px;width:580px">Visit slot चुनिए<div><span class="chip">Sat 11:00</span><span class="chip">Sun 4:00</span></div></div>
+    </div>`, {a:p4-0.1, kind:'rise', cls:'phone', css:'top:470px;height:1180px'});
+  dyn.push(t=>{
+    const set=(id,a)=>{ const e=document.getElementById(id); if(!e) return; const p=EO(C((t-a)/0.4)); e.style.opacity=p; e.style.transform=`translateY(${(1-p)*30}px)`; };
+    set('r1', p4+0.25); set('r2', p5+0.1); set('r3', p6+0.2);
+  });
+})();
+
+// ---------- SCENE 4: objection (phrases 7,8,9,10) ----------
+(function(){
+  const sc = scene('objection'); const p7=P(7), p8=P(8), p9=P(9), p10=P(10);
+  add(sc, `<div class="h2 mut" style="font-size:70px">सोच रहे होंगे,</div>`, {a:p7, css:'top:230px'});
+  add(sc, `<div class="h1" style="font-size:104px">क्या customer को<br><span style="position:relative;display:inline-block" class="amb">bot जैसा लगेगा?<span id="strike" style="position:absolute;left:0;top:54%;height:10px;width:0;background:#FF5A5F;border-radius:6px"></span></span></div>`, {a:p7+0.35, kind:'pop', css:'top:350px'});
+  add(sc, `<div class="pill" style="background:rgba(37,211,102,.18);border:3px solid #25D366;color:#9DF0BD;text-align:center">✓ बिलकुल नहीं</div>`, {a:p8+0.05, kind:'pop', css:'left:250px;width:580px;top:760px'});
+  add(sc, `<div class="card" style="display:flex;align-items:center;gap:30px;padding:30px 40px"><div style="width:110px;height:110px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:56px;color:#06331A;font-weight:800">☎</div><div style="font:800 54px/1.25 'Noto Sans Devanagari'">Reply आपके<br><span class="grn">अपने number</span> से</div></div>`, {a:p9+0.05, kind:'left', css:'left:70px;width:940px;top:1010px'});
+  add(sc, `<div class="card" style="display:flex;align-items:center;gap:30px;padding:30px 40px"><div style="display:flex"><div style="width:96px;height:96px;border-radius:50%;background:#7B5CFF;display:flex;align-items:center;justify-content:center;font:800 40px 'Inter'">R</div><div style="width:96px;height:96px;border-radius:50%;background:#FF8A3D;display:flex;align-items:center;justify-content:center;font:800 40px 'Inter';margin-left:-26px;border:4px solid #121A33">S</div><div style="width:96px;height:96px;border-radius:50%;background:#2BC4B4;display:flex;align-items:center;justify-content:center;font:800 40px 'Inter';margin-left:-26px;border:4px solid #121A33">A</div></div><div style="font:800 54px/1.25 'Noto Sans Devanagari'">आपकी <span class="amb">team</span> कभी भी<br>chat में आ सकती है</div></div>`, {a:p10+0.05, kind:'right', css:'left:70px;width:940px;top:1260px'});
+  dyn.push(t=>{ const s=document.getElementById('strike'); if(s) s.style.width = (EO(C((t-(p8-0.15))/0.35))*100).toFixed(1)+'%'; });
+})();
+
+// ---------- SCENE 5: board (phrases 11,12) ----------
+(function(){
+  const sc = scene('board'); const p11=P(11), p12=P(12);
+  add(sc, `<div class="h1" style="font-size:88px">सारी enquiries,<br>एक ही <span class="grn">list</span> में</div>`, {a:p11, b:p12+0.05, css:'top:190px'});
+  add(sc, `<div class="h1" style="font-size:88px"><span class="red">तैयार</span> customer<br>सबसे ऊपर</div>`, {a:p12, css:'top:190px'});
+  const rows = [ ['A','Anita R.','From ad · 3 BHK', 3, 0], ['D','Dhruv M.','From ad · 4 BHK', 4, 0], ['M','Meera S.','From ad · 3 BHK', 1, 1], ['S','Sanjay T.','From ad · 2 BHK', 2, 0], ['K','Kunal P.','From ad · 4 BHK', 0, 1] ];
+  // rows = [letter, name, sub, finalRank, hot]; arrival order = array order, final order by finalRank
+  const html = `<div style="position:relative;height:880px">` + rows.map((r,i)=>`<div class="row" id="row${i}"><div class="a">${r[0]}</div><div class="n">${r[1]}<s>${r[2]}</s></div><div class="t" id="tg${i}">New</div></div>`).join('') + `</div>`;
+  add(sc, html, {a:p11-0.1, kind:'rise', cls:'card', css:'left:60px;width:960px;top:560px;height:940px;padding:30px 0'});
+  add(sc, `<div class="ex">EXAMPLE</div>`, {a:p11+0.2, css:'left:790px;top:1530px'});
+  dyn.push(t=>{
+    rows.forEach((r,i)=>{
+      const e=document.getElementById('row'+i), tg=document.getElementById('tg'+i); if(!e) return;
+      const appear = p11+0.15+i*0.42; const pa = EO(C((t-appear)/0.4));
+      const reo = EO(C((t-(p12+0.25))/0.7));
+      const y = (i*(1-reo) + r[3]*reo) * 168 + 14;
+      e.style.top = (y + (1-pa)*30)+'px'; e.style.opacity = pa;
+      const hot = r[4] && t>p12+0.6;
+      e.classList.toggle('hot', !!hot); tg.classList.toggle('hot', !!hot); tg.textContent = hot ? 'Hot · Visit' : 'New';
+    });
+  });
+})();
+
+// ---------- SCENE 6: CTA (phrases 13,14,15) + end card ----------
+(function(){
+  const sc = scene('cta'); const p13=P(13), p14=P(14), p15=P(15), end=S('cta').end;
+  add(sc, `<div class="h1" style="font-size:124px">Live demo<br><span class="grn">देखना है?</span></div>`, {a:p13, b:p14+0.05, css:'top:330px', kind:'pop'});
+  add(sc, `<div class="h1" style="font-size:92px"><span class="grn">WhatsApp</span> पर<br><span class="amb">YES</span> लिखिए</div>`, {a:p14, css:'top:190px'});
+  add(sc, `<div class="bar"><div class="av">IV</div><div>IV Infotech<span class="on">online</span></div></div>
+    <div style="position:relative;height:812px;padding:0">
+      <div id="inp" style="position:absolute;left:30px;right:30px;bottom:30px;height:96px;border-radius:50px;background:#fff;display:flex;align-items:center;padding:0 40px;font:700 48px 'Inter';color:#111"><span id="ty"></span><span id="cur" style="width:4px;height:52px;background:#25D366;margin-left:4px"></span></div>
+      <div class="b out" id="sent" style="top:70px;right:30px;font:800 54px 'Inter';padding:22px 44px;position:absolute">YES<small>✓✓</small></div>
+      <div class="b in" id="dm" style="top:290px;left:30px;width:600px;position:absolute">Demo तैयार है 👇<div class="pdf" style="background:#E7F7EC"><b style="background:#25D366;color:#06331A">▶</b>WhatsApp automation demo</div><small>अभी</small></div>
+    </div>`, {a:p14-0.05, kind:'rise', cls:'phone', css:'left:130px;width:820px;top:560px;height:940px;background:#ECE5DD'});
+  // end card (voice khatam hone ke baad)
+  const e = add(sc, `<div style="text-align:center"><div style="display:inline-block;background:#fff;border-radius:44px;padding:36px 60px"><img src="../brand/iv-infotech-logo.png" style="height:130px;display:block"></div><div style="font:800 62px 'Noto Sans Devanagari';margin-top:44px">WhatsApp automation</div><div style="font:500 38px 'Inter';color:#8D96B0;margin-top:14px">Mehsana, Gujarat</div></div>`, {a:end+0.35, b:999, kind:'pop', css:'left:40px;width:1000px;top:640px', din:0.6});
+  // CTA screen end card se pehle hat jaaye
+  items.filter(i=>i.el.parentNode===sc.el && i!==e).forEach(i=>{ if(i.b>end) i.b = end+0.15; });
+  dyn.push(t=>{
+    const ty=document.getElementById('ty'), cur=document.getElementById('cur'), sent=document.getElementById('sent'), dm=document.getElementById('dm'), inp=document.getElementById('inp');
+    if(!ty) return;
+    const n = Math.floor(C((t-(p14+0.8))/0.55)*3.0);        // YES type hota hai
+    const sentAt = p14+1.55;
+    ty.textContent = t<sentAt ? 'YES'.slice(0,n) : '';
+    cur.style.opacity = (t<sentAt && Math.floor(t*2)%2===0) ? 1 : 0;
+    const ps = EB(C((t-sentAt)/0.4)); sent.style.opacity = C((t-sentAt)/0.25); sent.style.transform = `scale(${0.85+0.15*ps})`;
+    const dAt = p15+0.35; const pd = EO(C((t-dAt)/0.45)); dm.style.opacity = pd; dm.style.transform = `translateY(${(1-pd)*30}px)`;
+  });
+})();
+
+// ---------- seek ----------
+window.seek = function(t){
+  document.getElementById('clk').textContent = fmt(t);
+  TL.scenes.forEach(()=>{});
+  for(const it of items) applyItem(it, t);
+  for(const f of dyn) f(t);
+};
+window.setT = window.seek;
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(()=>{ window.seek(0); window.READY = true; });
+</script>
+</body>
+</html>

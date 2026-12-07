@@ -1,0 +1,4 @@
+fonts loaded: Inter 500, Inter 700, Inter 800, JetBrains Mono 500, Noto Sans Devanagari 500, Noto Sans Devanagari 500, Noto Sans Devanagari 700, Noto Sans Devanagari 700, Noto Sans Devanagari 800, Noto Sans Devanagari 800
+page errors: []
+OK -> C:\Users\Administrator\Desktop\AISales_agent_team\agent\video\reel_wa\renders\whatsapp_automation_hi_v1.mp4 (3.1 MB)
+OK small -> C:\Users\Administrator\Desktop\AISales_agent_team\agent\video\reel_wa\renders\whatsapp_automation_hi_v1_720.mp4 (1.9 MB)

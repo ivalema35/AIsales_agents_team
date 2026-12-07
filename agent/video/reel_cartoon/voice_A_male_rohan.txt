@@ -1,0 +1,9 @@
+अरे यार... फिर वही सवाल. Coating का rate? PPF कितने का?
+<break time="2.0s" />
+Rate भेजा, photos भेजे... फिर कोई जवाब ही नहीं.
+<break time="2.0s" />
+पता ही नहीं चलता, कितने लोग पूछकर चले गए!
+<break time="2.0s" />
+वाह! और customer button दबाए तो?
+<break time="2.0s" />
+पर website बनवाने में तो time लगेगा...

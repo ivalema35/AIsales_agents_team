@@ -1,0 +1,31 @@
+सोचिए, रात के ग्यारह बजे आपके WhatsApp पर एक enquiry आई.
+<break time="0.8s" />
+आपने reply किया... अगली सुबह.
+<break time="0.8s" />
+तब तक? Customer किसी और से बात कर चुका था.
+<break time="1.3s" />
+अब हर enquiry को लगभग एक मिनट में, automatic WhatsApp reply मिलता है.
+<break time="1.3s" />
+Reply में details भेजता है,
+<break time="0.8s" />
+तीन छोटे सवाल पूछता है,
+<break time="0.8s" />
+और visit या appointment का time तय करवाता है.
+<break time="1.3s" />
+अब आप सोच रहे होंगे, क्या customer को bot जैसा लगेगा?
+<break time="0.8s" />
+बिलकुल नहीं!
+<break time="0.8s" />
+Reply आपके अपने number से जाता है,
+<break time="0.8s" />
+और आपकी team कभी भी chat में आ सकती है.
+<break time="1.3s" />
+सारी enquiries एक list में दिखती हैं,
+<break time="0.8s" />
+और जो customer तैयार है, वो सबसे ऊपर.
+<break time="1.3s" />
+Live demo देखना है?
+<break time="0.8s" />
+तो WhatsApp पर YES लिखिए.
+<break time="0.8s" />
+Demo आपके phone पर आ जाएगा.

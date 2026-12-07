@@ -1,0 +1,70 @@
+{% from "_icons.html" import icon %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% block title %}Agent Console{% endblock %}</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7l2.2 6.3L24.5 15.5l-6.3 2.2L16 24l-2.2-6.3L7.5 15.5l6.3-2.2z' fill='white'/%3E%3C/svg%3E">
+  <link rel="preload" href="{{ url_for('static', filename='fonts/inter.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <script src="{{ url_for('static', filename='theme.js') }}"></script>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="app">
+  <aside class="sidebar glass" id="sidebar" aria-label="Main navigation">
+    <div class="brand">
+      <span class="brand-mark clay">{{ icon('spark') }}</span>
+      <span class="brand-text"><strong>Agent Console</strong><small>Ivinfotech sales</small></span>
+      <button class="icon-btn only-mobile" type="button" aria-label="Close menu" data-close-nav>{{ icon('close') }}</button>
+    </div>
+
+    <nav class="nav">
+      <p class="nav-label">Workspace</p>
+      <a href="{{ url_for('overview') }}" {% if page == 'overview' %}aria-current="page"{% endif %}>{{ icon('overview') }}<span>Overview</span></a>
+      <a href="{{ url_for('campaigns') }}" {% if page == 'campaigns' %}aria-current="page"{% endif %}>{{ icon('megaphone') }}<span>Campaigns</span></a>
+      <a href="{{ url_for('leads') }}" {% if page == 'leads' %}aria-current="page"{% endif %}>{{ icon('users') }}<span>Leads</span></a>
+      <a href="{{ url_for('products') }}" {% if page == 'products' %}aria-current="page"{% endif %}>{{ icon('package') }}<span>Products</span></a>
+    </nav>
+
+    <div class="sidebar-foot">
+      {% if meters and page != 'overview' %}{# the Overview page shows the same numbers in a bigger tile #}
+      <div class="meters" aria-label="Limits and credits">
+        {% for m in meters %}{% set p = pct(m.data.used, m.data.cap) %}
+        <div class="meter">
+          <div class="meter-row"><span>{{ m.data.label or m.key }}</span><span class="num">{{ m.data.used if m.data.used is not none else '-' }}{% if m.data.cap %} / {{ m.data.cap }}{% endif %} {{ m.data.unit or '' }}</span></div>
+          {% if p is not none %}<progress class="bar {{ 'bad' if p >= 95 else 'warn' if p >= 80 else '' }}" max="100" value="{{ p }}" aria-label="{{ m.data.label or m.key }}">{{ p }}%</progress>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <div class="agent-state" data-state="{{ agent_state }}">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="agent-label"><strong>{{ agent_label }}</strong>{% if agent_seen %}<small>last seen {{ agent_seen }}</small>{% endif %}</span>
+      </div>
+      <div class="foot-actions">
+        <button class="nav-link-btn" type="button" data-theme-toggle aria-label="Switch between dark and light theme">
+          <span class="show-dark">{{ icon('sun') }}</span><span class="show-light">{{ icon('moon') }}</span><span class="theme-text">Theme</span>
+        </button>
+        <form method="post" action="{{ url_for('logout') }}"><button class="nav-link-btn" type="submit">{{ icon('logout') }}<span>Log out</span></button></form>
+      </div>
+    </div>
+  </aside>
+  <div class="scrim" data-close-nav hidden></div>
+
+  <div class="content">
+    <header class="topbar">
+      <button class="icon-btn only-mobile" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false" data-open-nav>{{ icon('menu') }}</button>
+      <div class="title-block"><p class="kicker">{% block kicker %}Agent Console{% endblock %}</p><h1 class="page-title">{% block header %}{% endblock %}</h1></div>
+      <div class="topbar-actions">{% block actions %}{% endblock %}</div>
+    </header>
+    <main id="main" tabindex="-1">{% block main %}{% endblock %}</main>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

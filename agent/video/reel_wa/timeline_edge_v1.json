@@ -1,0 +1,161 @@
+{
+ "phrases": [
+  {
+   "i": 0,
+   "scene": "hook",
+   "text": "मान लो, रात के ग्यारह बजे आपके WhatsApp पर enquiry आई.",
+   "start": 0.25,
+   "dur": 4.06
+  },
+  {
+   "i": 1,
+   "scene": "hook",
+   "text": "Reply गया अगली सुबह.",
+   "start": 4.45,
+   "dur": 1.48
+  },
+  {
+   "i": 2,
+   "scene": "hook",
+   "text": "तब तक customer किसी और से बात कर चुका.",
+   "start": 6.07,
+   "dur": 2.63
+  },
+  {
+   "i": 3,
+   "scene": "promise",
+   "text": "अब हर enquiry को लगभग एक मिनट में, automatic WhatsApp reply मिलता है.",
+   "start": 9.0,
+   "dur": 4.92
+  },
+  {
+   "i": 4,
+   "scene": "how",
+   "text": "Reply में details भेजता है,",
+   "start": 14.22,
+   "dur": 1.83
+  },
+  {
+   "i": 5,
+   "scene": "how",
+   "text": "तीन छोटे सवाल पूछता है,",
+   "start": 16.19,
+   "dur": 1.76
+  },
+  {
+   "i": 6,
+   "scene": "how",
+   "text": "और visit या appointment का time तय करवाता है.",
+   "start": 18.09,
+   "dur": 2.84
+  },
+  {
+   "i": 7,
+   "scene": "objection",
+   "text": "सोच रहे होंगे, क्या customer को bot जैसा लगेगा?",
+   "start": 21.23,
+   "dur": 3.03
+  },
+  {
+   "i": 8,
+   "scene": "objection",
+   "text": "बिलकुल नहीं.",
+   "start": 24.4,
+   "dur": 0.82
+  },
+  {
+   "i": 9,
+   "scene": "objection",
+   "text": "Reply आपके अपने number से जाता है,",
+   "start": 25.36,
+   "dur": 2.4
+  },
+  {
+   "i": 10,
+   "scene": "objection",
+   "text": "और आपकी team कभी भी chat में आ सकती है.",
+   "start": 27.9,
+   "dur": 2.76
+  },
+  {
+   "i": 11,
+   "scene": "board",
+   "text": "सारी enquiries एक list में दिखती हैं,",
+   "start": 30.96,
+   "dur": 2.57
+  },
+  {
+   "i": 12,
+   "scene": "board",
+   "text": "और जो customer तैयार है, वो सबसे ऊपर.",
+   "start": 33.67,
+   "dur": 2.84
+  },
+  {
+   "i": 13,
+   "scene": "cta",
+   "text": "Live demo देखना है?",
+   "start": 36.81,
+   "dur": 1.35
+  },
+  {
+   "i": 14,
+   "scene": "cta",
+   "text": "WhatsApp पर YES लिखिए.",
+   "start": 38.3,
+   "dur": 1.52
+  },
+  {
+   "i": 15,
+   "scene": "cta",
+   "text": "Demo आपके phone पर आ जाएगा.",
+   "start": 39.96,
+   "dur": 2.01
+  }
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0.25,
+   "end": 8.7,
+   "first_phrase": 0,
+   "n": 3
+  },
+  {
+   "id": "promise",
+   "start": 9.0,
+   "end": 13.92,
+   "first_phrase": 3,
+   "n": 1
+  },
+  {
+   "id": "how",
+   "start": 14.22,
+   "end": 20.93,
+   "first_phrase": 4,
+   "n": 3
+  },
+  {
+   "id": "objection",
+   "start": 21.23,
+   "end": 30.66,
+   "first_phrase": 7,
+   "n": 4
+  },
+  {
+   "id": "board",
+   "start": 30.96,
+   "end": 36.51,
+   "first_phrase": 11,
+   "n": 2
+  },
+  {
+   "id": "cta",
+   "start": 36.81,
+   "end": 41.97,
+   "first_phrase": 13,
+   "n": 3
+  }
+ ],
+ "total": 43.57
+}

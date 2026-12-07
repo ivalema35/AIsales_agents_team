@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<link rel="icon" href="data:,">
+<link rel="preload" href="/p/{{SLUG}}/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/p/{{SLUG}}/page.css">
+</head>
+<body data-tone="{{TONE}}">
+
+<svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200zm4.5-6.1c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.800 11.900 11.900 0 0 0 4.600 4c1.700.7 2.400.8 3.200.7a2.700 2.700 0 0 0 1.800-1.300 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.3-.2-.5-.3z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6.500A1.500 1.500 0 0 1 4.500 5h15A1.500 1.500 0 0 1 21 6.500v11a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17.500zm2 .5v.3l7 4.700 7-4.700V7zm14 2.700-7 4.700-7-4.700V17h14z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2z"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <img class="logo" src="/p/{{SLUG}}/logo.png" alt="IV Infotech" width="158" height="35">
+    <span class="made">A concept for {{PROJECT}} &middot; {{CITY}}</span>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO: their name and logo first, then the one button, then the video ============ -->
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      {{BADGE_HTML}}
+      <h1>A WhatsApp enquiry for {{PROJECT}} can get a first reply <span class="hl">in about a minute</span>.</h1>
+      <p class="lede">{{HOOK}}</p>
+    </div>
+    <div class="hero-cta">
+      <div class="cta-row">
+        <a class="btn wa" id="cta-hero" href="{{WA_URL}}" rel="noopener"><svg class="ico"><use href="#{{CTA_ICON}}"/></svg><span>Yes, send the demo</span></a>
+        <a class="btn ghost" href="#how"><span>See how it works</span><svg class="ico"><use href="#i-down"/></svg></a>
+      </div>
+      <p class="fine">{{FINE_LINE}}</p>
+      <p class="from">From IV Infotech, an independent company in Mehsana, not affiliated with or endorsed by {{BRAND}}, WhatsApp or Meta. We wrote to you because {{ADS_PHRASE}}.</p>
+    </div>
+    <figure class="hero-video">
+      <div class="vwrap" id="vwrap">
+        <video id="demo-video" controls playsinline preload="metadata" poster="/p/{{SLUG}}/poster.jpg" aria-label="A short video that shows an automatic WhatsApp first reply for {{PROJECT}}">
+          <source src="/p/{{SLUG}}/video.mp4" type="video/mp4">
+          Your browser cannot play this video. You can still read everything on this page.
+        </video>
+        <button class="vplay" id="vplay" type="button" aria-label="Play the video"><svg class="ico"><use href="#i-play"/></svg></button>
+      </div>
+      <figcaption>About 40 seconds. The voice-over is AI-generated and every chat shown is an example.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ WHAT WE NOTICED (only public facts, with the date and the source) ============ -->
+<section class="band notice">
+  <div class="wrap">
+    <h2 class="h2">What we noticed about {{PROJECT}}</h2>
+    <ul class="facts">
+{{NOTICED_HTML}}
+    </ul>
+    <p class="honest">These are public details only, each with its source and date.</p>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="wrap block" id="how">
+  <h2 class="h2">How it works in three steps</h2>
+  <div class="tabs" role="tablist" aria-label="Three steps">
+    <button class="tab on" type="button" role="tab" data-step="1" aria-selected="true"><span class="n">1</span><span>A buyer asks</span></button>
+    <button class="tab" type="button" role="tab" data-step="2" aria-selected="false"><span class="n">2</span><span>First reply</span></button>
+    <button class="tab" type="button" role="tab" data-step="3" aria-selected="false"><span class="n">3</span><span>Your team</span></button>
+  </div>
+  <div class="stage">
+    <div class="panel on" data-panel="1">
+      <div class="phone" aria-label="Example chat">
+        <span class="eg">Example</span>
+        <div class="ph-head"><span class="av"><svg class="ico"><use href="#i-chat"/></svg></span><span><b>{{PROJECT}}</b><small>Example chat</small></span></div>
+        <div class="ph-body"><div class="bub out">Hi, I want details of {{PROJECT}}<small>2:15 PM</small></div></div>
+      </div>
+      <div class="say"><h3>A buyer writes on WhatsApp</h3><p>{{STEP1_TEXT}}</p></div>
+    </div>
+    <div class="panel" data-panel="2">
+      <div class="phone" aria-label="Example chat">
+        <span class="eg">Example</span>
+        <div class="ph-head"><span class="av"><svg class="ico"><use href="#i-chat"/></svg></span><span><b>{{PROJECT}}</b><small>Example chat</small></span></div>
+        <div class="ph-body">
+          <div class="bub in">Hello! This is an automatic reply for {{PROJECT}}. Reply PERSON any time to talk to the team.<div class="pdf"><i>PDF</i><span><b>Brochure or project details</b><s>Example</s></span></div></div>
+          <div class="bub in">Three quick questions<div class="pills"><span>{{Q1}}</span><span>Budget?</span><span>Buying timeline?</span></div></div>
+          <div class="bub in">Pick a site visit time<div class="pills"><span class="pick">Sat 11:00 AM</span><span>Sat 4:00 PM</span></div></div>
+        </div>
+      </div>
+      <div class="say"><h3>A first reply can arrive in about a minute</h3><p>The buyer can get the brochure, answer three quick questions and pick a visit time. Buyers are told the first reply is automatic.</p></div>
+    </div>
+    <div class="panel" data-panel="3">
+      <div class="phone board" aria-label="Example list">
+        <span class="eg">Example</span>
+        <div class="ph-head"><span class="av"><svg class="ico"><use href="#i-chat"/></svg></span><span><b>{{PROJECT}}</b><small>Enquiries in one list</small></span></div>
+        <div class="ph-body">
+          <div class="brow"><span class="av2">A</span><span><b>Example buyer A</b><small>{{U1}} &middot; Sat 11:00 AM</small></span><i class="tag ok">Visit picked</i></div>
+          <div class="brow"><span class="av2">B</span><span><b>Example buyer B</b><small>{{U2}} &middot; Sat 4:00 PM</small></span><i class="tag ok">Visit picked</i></div>
+          <div class="brow"><span class="av2">C</span><span><b>Example buyer C</b><small>{{U1}} &middot; time not picked</small></span><i class="tag">Asked</i></div>
+        </div>
+      </div>
+      <div class="say"><h3>Your team sees every enquiry in one list</h3><p>Buyers who picked a visit time are easy to spot. Your team can take over any chat whenever it wants.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="wrap block">
+  <h2 class="h2">Questions you may have</h2>
+  <div class="faqs">
+    <details class="faq"><summary>What happens when I tap the button?</summary><p>{{DEMO_WHAT}}</p></details>
+    <details class="faq"><summary>What does it cost?</summary><p>{{COST_ANSWER}}</p></details>
+    <details class="faq"><summary>Doesn't WhatsApp already have an auto-reply?</summary><p>WhatsApp's own greeting is one fixed message. This sends a brochure, asks three quick questions, offers a site-visit time and lists who picked a visit time for your team.</p></details>
+    <details class="faq"><summary>Will buyers feel they are talking to a machine?</summary><p>Buyers are told the first reply is automatic. They can ask for a person, and your team can take over any chat whenever it wants.</p></details>
+    <details class="faq"><summary>Which WhatsApp number does it use?</summary><p>Normally the WhatsApp number your ads already use. We check this with you first, and nothing is switched on without your approval. For the demo we use our own number, not yours.</p></details>
+    <details class="faq"><summary>How do I stop hearing from you?</summary><p>Reply STOP in the WhatsApp chat and we will stop messaging you. You can also email {{EMAIL}}.</p></details>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final">
+  <div class="wrap final-in">
+    <h2>Want to see this for {{PROJECT}}?</h2>
+    <a class="btn wa big" id="cta-final" href="{{WA_URL}}" rel="noopener"><svg class="ico"><use href="#{{CTA_ICON}}"/></svg><span>Yes, send the demo</span></a>
+    <p class="alt">{{ALT_HTML}}</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Why you got this link:</b> IV Infotech sent it after seeing the public details listed above. We wrote to a business contact published on {{CONTACT_SOURCE}}.</p>
+    <p><b>Not affiliated:</b> IV Infotech is an independent company, not affiliated with {{BRAND}}, WhatsApp or Meta. The {{BRAND}} name and logo are shown only to make this page about your project.{{EXTRA_NOTE}}</p>
+    <p><b>Stop or take it down:</b> reply STOP in the WhatsApp chat or to our email, or email <a href="mailto:{{EMAIL}}">{{EMAIL}}</a> and we will remove this page.</p>
+    <details class="more"><summary>More details</summary>
+      <p>We use your WhatsApp number or email address only to send you this demo, to reply to you and, if you say yes, to follow up. We do not sell it or give it to other companies for their marketing. WhatsApp and our messaging provider carry the messages. We count page opens, video plays and button taps with our own counter. Names, numbers and chats marked Example are samples.</p>
+    </details>
+    <p class="brandline"><img class="logo" src="/p/{{SLUG}}/logo.png" alt="IV Infotech" width="118" height="26"><span>IV Infotech, Mehsana, Gujarat &middot; <a href="https://www.ivinfotech.com" rel="noopener">www.ivinfotech.com</a> &middot; <a href="https://www.ivinfotech.com/privacy-policy" rel="noopener">Privacy</a> &middot; <a href="https://www.ivinfotech.com/terms-of-service" rel="noopener">Terms</a></span></p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn wa" href="{{WA_URL}}" rel="noopener"><svg class="ico"><use href="#{{CTA_ICON}}"/></svg><span>Yes, send the demo</span></a></div>
+
+<script src="/p/{{SLUG}}/page.js" defer></script>
+</body>
+</html>

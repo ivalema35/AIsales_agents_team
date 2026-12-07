@@ -1,0 +1,26 @@
+{
+ "start": 576.1,
+ "log": [
+  {
+   "note": "shyamal v2: before",
+   "balance": 576.1,
+   "t": "14:46:01"
+  },
+  {
+   "note": "shyamal v2: after stills",
+   "balance": 564.1,
+   "t": "14:46:59"
+  },
+  {
+   "note": "shyamal v2 round2: before",
+   "balance": 564.1,
+   "t": "15:03:05"
+  },
+  {
+   "note": "shyamal v2 round2: after stills",
+   "balance": 544.1,
+   "t": "15:03:41"
+  }
+ ],
+ "spent": 32.0
+}

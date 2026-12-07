@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>IV Infotech - detailing studio video (2 characters)</title>
+<!-- Detailing studio sales video, FeedSavy-jaisa 2-character cartoon style. Poori video ek HTML page hai: render.py har frame par seek(t) chalata hai;
+     timing build_audio.py ki timeline.json (window.TL) se aati hai. Files: chars.js (characters), engine.js (items + bubble + characters ka loop), scenes.js (stage ki scenes). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17163A;--bg:#EFECFB;--purple:#6B3DF5;--pink:#FF5C7A;--green:#1FB35C;--yellow:#FFC53D;--orange:#FF8A3D;--blue:#2B3BFF;--sky:#59B4FF;--wa:#25D366}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:'Poppins',sans-serif;color:var(--ink)}
+#dots{position:absolute;left:-60px;top:-60px;right:-60px;bottom:-60px;background-image:radial-gradient(circle,#CBC4EC 3.6px,transparent 4.2px);background-size:54px 54px}
+#glow{position:absolute;left:0;top:0;width:1080px;height:1100px;background:radial-gradient(ellipse 60% 45% at 50% 38%,rgba(255,255,255,.75),rgba(255,255,255,0) 100%)}
+.sc,#chars{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.it{position:absolute;transform-origin:50% 50%}
+.card{background:#fff;border:5px solid var(--ink);border-radius:32px;box-shadow:9px 9px 0 var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:16px;padding:16px 34px;border:5px solid var(--ink);border-radius:70px;font:700 46px/1 'Poppins';color:#fff;box-shadow:7px 7px 0 var(--ink);white-space:nowrap}
+.pill.pink{background:var(--pink)}.pill.green{background:var(--green)}.pill.purple{background:var(--purple)}.pill.yellow{background:var(--yellow);color:var(--ink)}.pill.white{background:#fff;color:var(--ink)}.pill.blue{background:var(--blue)}.pill.orange{background:var(--orange)}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:10px 22px;border:4px solid var(--ink);border-radius:40px;font:700 32px/1 'Poppins';background:#fff;box-shadow:5px 5px 0 var(--ink);white-space:nowrap}
+.chip.amber{background:#FFE08A}.chip.grn{background:#B8F0CC}.chip.red{background:#FFC2CD}.chip.prp{background:#D9CCFF}
+.ex{font:700 24px/1 'Poppins';letter-spacing:2px;text-transform:uppercase;padding:8px 14px;border:3px solid var(--ink);border-radius:12px;background:#FFF3B8;color:var(--ink);white-space:nowrap}
+.lab{font:700 28px/1 'Poppins';letter-spacing:5px;color:var(--purple);text-transform:uppercase}
+.big{font:800 64px/1.05 'Poppins'}
+.msg{display:flex;align-items:center;gap:20px;padding:20px 30px 20px 22px;font:600 40px/1.15 'Poppins';white-space:nowrap}
+.av{width:68px;height:68px;border-radius:50%;border:4px solid var(--ink);flex:none;display:flex;align-items:center;justify-content:center;font:700 30px 'Poppins';color:#fff}
+.num{width:64px;height:64px;border-radius:50%;background:var(--yellow);border:5px solid var(--ink);display:flex;align-items:center;justify-content:center;font:800 34px 'Poppins';flex:none}
+.phone{background:var(--ink);border-radius:66px;padding:16px;box-shadow:10px 10px 0 rgba(23,22,58,.28)}
+.scr{background:#fff;border-radius:50px;overflow:hidden;position:relative;width:100%;height:100%}
+.tick{display:inline-block;margin-left:10px;font-size:26px;color:#3B8CFF;letter-spacing:-6px}
+/* bubble */
+#bub{position:absolute;left:60px;width:960px;background:#fff;border:6px solid var(--ink);border-radius:38px;box-shadow:10px 10px 0 var(--ink);padding:30px 42px 36px;display:none}
+#bub .tag{font:italic 600 34px 'Poppins';color:var(--purple);margin:-6px 0 14px;display:flex;align-items:center;gap:12px}
+#bub .txt{font:700 54px/1.24 'Poppins';color:var(--ink)}
+#bub .w{display:inline-block}
+#bub .w.hl{border-radius:16px;padding:0 14px;margin:0 1px;background:var(--purple);color:#fff}
+#bub svg.tail{position:absolute;width:84px;overflow:visible}
+#bub .dots{position:absolute;bottom:-84px}
+#bub .dots i{position:absolute;border-radius:50%;background:#fff;border:5px solid var(--ink)}
+#poster{position:absolute;left:0;top:0;width:1080px;height:1290px;background:var(--bg);z-index:5;overflow:hidden}
+#poster .hlp{background:var(--purple);color:#fff;border-radius:20px;padding:0 20px}
+#fade{position:absolute;left:0;top:0;width:1080px;height:1920px;background:#fff;opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="dots"></div><div id="glow"></div>
+  <div id="scenes"></div>
+  <div id="chars"></div>
+  <div id="bub"><div class="tag"></div><div class="txt"></div></div>
+  <div id="poster"><div style="position:absolute;left:0;top:0;width:100%;height:100%;background-image:radial-gradient(circle,#CBC4EC 3.6px,transparent 4.2px);background-size:54px 54px"></div>
+    <div class="card" style="position:absolute;left:70px;top:190px;width:940px;padding:50px 54px 56px;transform:rotate(-1.5deg)"><div class="lab" style="font-size:34px">IV Infotech &middot; detailing studios</div>
+      <div style="font:800 100px/1.1 Poppins;margin-top:22px">Studio ka kaam<br>+ booking,<br><span class="hlp">ek page par</span></div></div>
+    <div class="pill green" style="position:absolute;left:250px;top:930px;transform:rotate(-2deg);font-size:50px">&#9654;&nbsp; lagbhag 1 minute</div></div>
+  <div id="fade"></div>
+</div>
+<script src="chars.js"></script>
+<script src="engine.js"></script>
+<script src="scenes.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

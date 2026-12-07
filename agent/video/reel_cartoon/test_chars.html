@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#EEEAFB;width:1400px}
+.row{display:flex;gap:10px;padding:10px}
+.char{width:420px;height:480px;overflow:hidden;position:relative;border:1px dashed #bbb}
+.char svg{width:420px;height:480px}
+</style></head><body><div id="root"></div>
+<script src="chars.js"></script>
+<script>
+const base = {t:0,bob:0,tilt:0,breath:0,blink:false,look:{x:0,y:0},sweat:false,level:0,m:MOODS.neutral,gL:null,gR:null};
+function mk(kind, over){ const c = makeChar(kind); const s = Object.assign({}, base, over); if (over.mood) s.m = MOODS[over.mood]; c.update(s); return c.el.wrap; }
+const root = document.getElementById('root');
+const rows = [
+ [['rohan',{mood:'worry',level:2,sweat:true,gL:{type:'open',p:1,wave:0},gR:{type:'open',p:1,wave:0}}], ['guide',{mood:'listen'}], ['rohan',{mood:'happy',level:3,gR:{type:'thumb',p:1}}]],
+ [['guide',{mood:'happy',level:3,gR:{type:'point',p:1}}], ['guide',{mood:'wow',level:1,blink:true}], ['rohan',{mood:'doubt',look:{x:1,y:0}}]],
+];
+rows.forEach(r=>{ const d=document.createElement('div'); d.className='row'; r.forEach(([k,o])=>d.appendChild(mk(k,o))); root.appendChild(d); });
+window.READY = true;
+</script></body></html>

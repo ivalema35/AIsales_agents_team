@@ -1,0 +1,4 @@
+fonts loaded: JetBrains Mono 500, Lora 500, Noto Serif Devanagari 500, Poppins 200, Poppins 500, Poppins 500, Poppins 600, Poppins 600, Poppins 700, Poppins 700
+page errors: []
+OK -> C:\Users\Administrator\Desktop\AISales_agent_team\agent\video\reel_wa\renders\whatsapp_automation_hi_claude_v1.mp4 (11.5 MB)
+OK small -> C:\Users\Administrator\Desktop\AISales_agent_team\agent\video\reel_wa\renders\whatsapp_automation_hi_claude_v1_720.mp4 (3.6 MB)

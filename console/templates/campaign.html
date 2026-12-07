@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ c.name }} - Agent Console{% endblock %}
+{% block kicker %}<a class="link" href="{{ url_for('campaigns') }}">All campaigns</a>{% endblock %}
+{% block header %}{{ c.name }}{% endblock %}
+
+{% block main %}
+<p class="camp-line muted">
+  <span class="chip {{ 'ok' if c.status == 'active' else 'neutral' }}">{{ c.status|capitalize }}</span>
+  <span>{{ c.data.product }}</span>{% if c.created %}<span>Started {{ c.created }}</span>{% endif %}
+</p>
+
+<nav class="stat-row" aria-label="Campaign numbers">
+  {% for key, label in [('all', 'Total leads'), ('messaged', 'Message sent'), ('delivered', 'Delivered'), ('seen', 'Seen'), ('replied', 'Replied'), ('new', 'Not messaged'), ('failed', 'Not delivered'), ('stop', 'Said STOP')] %}
+  <a class="tile glass stat" href="{{ url_for('leads', campaign=c.key, msg=key if key != 'all' else None) }}"><strong class="num">{{ n[key] }}</strong><span>{{ label }}</span></a>
+  {% endfor %}
+</nav>
+
+<div class="camp-layout">
+  <section class="tile glass" id="cal" aria-label="Campaign calendar">
+    <div class="cal-head">
+      <h2 class="cal-title">{{ label }}</h2>
+      <div class="cal-nav">
+        <a class="icon-btn" href="{{ url_for('campaign_detail', cid=c.id, m=prev, day=chosen) }}#cal" aria-label="Previous month">{{ icon('chev-left') }}</a>
+        <a class="icon-btn" href="{{ url_for('campaign_detail', cid=c.id, m=nxt, day=chosen) }}#cal" aria-label="Next month">{{ icon('chev-right') }}</a>
+      </div>
+    </div>
+    <div class="dcal-week" aria-hidden="true">{% for w in weekdays %}<span>{{ w }}</span>{% endfor %}</div>
+    <div class="dcal">
+      {% for week in weeks %}{% for d in week %}
+      <a class="dcell{{ ' out' if not d.in_month }}{{ ' today' if d.today }}{{ ' sel' if d.chosen }}{{ ' busy' if d.found or d.sent or d.seen or d.reply }}" href="{{ url_for('campaign_detail', cid=c.id, day=d.iso) }}#day"
+         aria-label="{{ d.iso }}: {{ d.found }} leads found, {{ d.sent }} messaged, {{ d.reply }} replied{{ ', campaign started' if d.created }}"{% if d.chosen %} aria-current="date"{% endif %}>
+        <span class="dnum num">{{ d.num }}</span>
+        {% if d.created %}<span class="dtag start">Start</span>{% endif %}
+        {% if d.found %}<span class="dtag found"><b class="num">{{ d.found }}</b><i> found</i></span>{% endif %}
+        {% if d.sent %}<span class="dtag sent"><b class="num">{{ d.sent }}</b><i> sent</i></span>{% endif %}
+        {% if d.reply %}<span class="dtag reply"><b class="num">{{ d.reply }}</b><i> reply</i></span>{% endif %}
+      </a>
+      {% endfor %}{% endfor %}
+    </div>
+    <p class="muted fine">Tap a day to see which leads were found, messaged, seen or replied on that day.</p>
+  </section>
+
+  <section class="tile glass" id="day" aria-labelledby="h-day">
+    <h2 class="tile-title" id="h-day">{{ day_label }}</h2>
+    {% for key, title, items in day_lists if items %}
+    <details class="day-box"{{ ' open' if items|length <= 12 }}>
+      <summary><strong>{{ title }}</strong> <span class="count num">{{ items|length }}</span></summary>
+      <ul class="mini-leads">
+        {% for l in items %}<li><a href="{{ url_for('leads', lead=l.id) }}"><span class="mini-name">{{ l.name }}<small class="muted">{{ l.city }}</small></span><span class="chip {{ l.state.cls }}">{{ l.state.label }}</span></a></li>{% endfor %}
+      </ul>
+    </details>
+    {% else %}
+    <p class="muted">Nothing happened in this campaign on this day.</p>
+    {% endfor %}
+  </section>
+</div>
+
+<section class="tile glass" aria-labelledby="h-hist">
+  <h2 class="tile-title" id="h-hist">Day by day</h2>
+  {% if history %}
+  <div class="table-wrap"><table class="day-table">
+    <thead><tr><th scope="col">Day</th><th scope="col">Leads found</th><th scope="col">Message sent</th><th scope="col">Seen</th><th scope="col">Replied</th></tr></thead>
+    <tbody>
+      {% for h in history %}<tr><th scope="row"><a class="link" href="{{ url_for('campaign_detail', cid=c.id, day=h.iso) }}#day">{{ h.day }}</a></th><td class="num">{{ h.found or '-' }}</td><td class="num">{{ h.sent or '-' }}</td><td class="num">{{ h.seen or '-' }}</td><td class="num">{{ h.reply or '-' }}</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}<p class="muted">No activity yet.</p>{% endif %}
+  <p class="muted fine">"Seen" counts the first time a lead opened the message. People who turned off read receipts never show as seen.</p>
+</section>
+
+{% if c.data.offer or c.data.segment %}
+<details class="tile glass full">
+  <summary><span class="full-title">What this campaign is</span><span class="full-toggle full-show">Show</span><span class="full-toggle full-hide">Hide</span></summary>
+  <div class="full-body"><dl class="kv">
+    {% if c.data.segment %}<div><dt>Who we target</dt><dd>{{ c.data.segment }}</dd></div>{% endif %}
+    {% if c.data.offer %}<div><dt>What we offer</dt><dd>{{ c.data.offer }}</dd></div>{% endif %}
+  </dl></div>
+</details>
+{% endif %}
+{% endblock %}

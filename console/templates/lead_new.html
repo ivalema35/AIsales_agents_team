@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Add lead - Agent Console{% endblock %}
+{% block kicker %}Leads{% endblock %}
+{% block header %}Add a lead{% endblock %}
+{% block actions %}{% if back == 'overview' %}<a class="btn small" href="{{ url_for('overview') }}">Back to dashboard</a>{% else %}<a class="btn small" href="{{ url_for('leads') }}">Back to leads</a>{% endif %}{% endblock %}
+
+{% block main %}
+{% macro err(field) -%}{% if errors.get(field) %}<p class="field-error" id="e-{{ field }}" role="alert">{{ errors[field] }}</p>{% endif %}{%- endmacro %}
+<div class="form-wrap">
+  {% if added %}
+  <p class="notice ok" role="status">{{ icon('check') }}<span><strong>{{ added.data.name or 'Lead' }}</strong> is saved. <a href="{{ url_for('leads', lead=added.id) }}">Open this lead</a> or add the next one below.</span></p>
+  {% endif %}
+  {% if errors.get('form') %}<p class="notice bad" role="alert">{{ icon('alert') }}<span>{{ errors['form'] }}</span></p>{% endif %}
+  {% if duplicate %}
+  <p class="notice bad" role="alert">{{ icon('alert') }}<span>This studio is already in your leads: <strong>{{ duplicate[1] }}</strong>. <a href="{{ dup_link }}">Open it</a>. If it is a different place, change the name or the number and save again.</span></p>
+  {% endif %}
+
+  <form class="form-card glass" method="post" action="{{ url_for('lead_new') }}" id="lead-form" novalidate>
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="back" value="{{ back }}">
+    <p class="muted intro">Fill the three boxes marked <span class="req">*</span> and press Save. You can add the rest later.</p>
+
+    <div class="field">
+      <label for="f-name">Business name <span class="req">*</span></label>
+      <input id="f-name" name="name" type="text" maxlength="80" value="{{ v.get('name', '') }}" placeholder="For example: Krishna Auto Coating" autocomplete="off" required {% if errors.get('name') %}aria-invalid="true" aria-describedby="e-name" autofocus{% elif not v.get('name') and not errors and not duplicate %}autofocus{% endif %}>
+      {{ err('name') }}
+    </div>
+
+    <div class="field">
+      <label for="f-phone">Mobile / WhatsApp number <span class="req">*</span></label>
+      <input id="f-phone" name="phone" type="tel" inputmode="tel" maxlength="20" value="{{ v.get('phone', '') }}" placeholder="98765 43210" autocomplete="off" required {% if errors.get('phone') %}aria-invalid="true" aria-describedby="e-phone"{% else %}aria-describedby="h-phone"{% endif %}>
+      <p class="hint" id="h-phone">10-digit mobile number. We add +91 for you.</p>
+      {{ err('phone') }}
+    </div>
+
+    <div class="field">
+      <label for="f-city">City or area <span class="req">*</span></label>
+      <input id="f-city" name="city" type="text" maxlength="60" value="{{ v.get('city', '') }}" placeholder="For example: Mehsana" autocomplete="off" list="cities" required {% if errors.get('city') %}aria-invalid="true" aria-describedby="e-city"{% endif %}>
+      <datalist id="cities"><option value="Mehsana"><option value="Gandhinagar"><option value="Ahmedabad"><option value="Surat"><option value="Vadodara"><option value="Rajkot"><option value="Kadi"><option value="Patan"><option value="Anand"><option value="Nadiad"></datalist>
+      {{ err('city') }}
+    </div>
+
+    <div class="field">
+      <label for="f-date">Day <span class="muted">(on the dashboard calendar)</span></label>
+      <input id="f-date" name="date" type="date" min="2020-01-01" max="{{ today }}" value="{{ v.get('date', today) }}" required {% if errors.get('date') %}aria-invalid="true" aria-describedby="e-date"{% else %}aria-describedby="h-date"{% endif %}>
+      <p class="hint" id="h-date">The lead shows up on this day of the dashboard calendar. Today is right for a lead you found today.</p>
+      {{ err('date') }}
+    </div>
+
+    {% if camps %}
+    <div class="field">
+      <label for="f-campaign">Which campaign?</label>
+      <select id="f-campaign" name="campaign" {% if errors.get('campaign') %}aria-invalid="true" aria-describedby="e-campaign"{% endif %}>
+        {% for c in camps %}<option value="{{ c.key }}" {% if v.get('campaign') == c.key %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+        <option value="" {% if v.get('campaign') == '' and v.get('name') %}selected{% endif %}>No campaign yet</option>
+      </select>
+      {{ err('campaign') }}
+    </div>
+    {% endif %}
+
+    <details class="form-more" {% if errors.get('link') or errors.get('email') or v.get('owner_name') or v.get('link') or v.get('email') or v.get('note') or v.get('source') %}open{% endif %}>
+      <summary>More details (optional)</summary>
+      <div class="form-more-body">
+        <fieldset class="field grade">
+          <legend>How good a fit does it look?</legend>
+          <div class="choice">
+            {% for g, label in grades %}
+            <label class="choice-item"><input type="radio" name="grade" value="{{ g }}" {% if v.get('grade', 'C') == g %}checked{% endif %}><span>{{ label }}</span></label>
+            {% endfor %}
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="f-source">Where did you find it?</label>
+          <select id="f-source" name="source">
+            <option value="">Not sure</option>
+            {% for s in sources %}<option value="{{ s }}" {% if v.get('source') == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-owner">Owner or contact person</label>
+          <input id="f-owner" name="owner_name" type="text" maxlength="60" value="{{ v.get('owner_name', '') }}" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="f-link">Website or Instagram</label>
+          <input id="f-link" name="link" type="text" maxlength="300" value="{{ v.get('link', '') }}" placeholder="studio.in or @studioname" autocomplete="off" {% if errors.get('link') %}aria-invalid="true" aria-describedby="e-link"{% endif %}>
+          {{ err('link') }}
+        </div>
+
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" maxlength="200" value="{{ v.get('email', '') }}" autocomplete="off" {% if errors.get('email') %}aria-invalid="true" aria-describedby="e-email"{% endif %}>
+          {{ err('email') }}
+        </div>
+
+        <div class="field">
+          <label for="f-note">Note</label>
+          <textarea id="f-note" name="note" rows="3" maxlength="600" placeholder="Anything worth remembering: who told you, what you saw, best time to talk">{{ v.get('note', '') }}</textarea>
+        </div>
+      </div>
+    </details>
+
+    <div class="form-actions">
+      <button class="btn primary" type="submit" name="then" value="view">Save lead</button>
+      <button class="btn" type="submit" name="then" value="another">Save and add another</button>
+    </div>
+    <p class="hint">Saving only adds the lead to your list. Nothing is sent to anyone.</p>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='lead_form.js') }}" defer></script>{% endblock %}

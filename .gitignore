@@ -7,3 +7,22 @@ backend/sales_system.db
 backend/sales_system.db-shm
 backend/sales_system.db-wal
 node_modules/
+*.env
+agent/state/*
+!agent/state/README.md
+console/data/
+*.mp4
+*.wav
+*.mp3
+*.db
+secret_key
+.webhook_secret
+
+# Lead/working data lives in the CRM database and local state, never in git
+agent/team/*/data/
+.claude/settings.local.json
+.tmp_daily_leads_wf/
+.pytest_cache/
+_old_AISales_backup/
+agent/memory.md
+agent/pages/leads.json

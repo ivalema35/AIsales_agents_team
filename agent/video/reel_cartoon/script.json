@@ -1,0 +1,62 @@
+{
+  "_about": "Detailing-studio sales video, 2-character cartoon style (reference: feedsavy-intro-lite.mp4, 29 Oct 2026). Har phrase = ek awaaz ka tukda = ek bubble. spk A = Rohan (studio owner, male voice), B = guide (female voice). 'hi' = ElevenLabs ke liye Devanagari text, 'cap' = screen par bubble ka Roman Hinglish caption (**word** = purple highlight). Copy rules: koi price, guarantee, 'free', 'instant', 'every/har', 'gets' nahi; lost bookings ka claim nahi (Rohan ki baatein ek skit hai, screen par 'Example' chip).",
+  "gap_in_scene": 0.2,
+  "gap_between_scenes": 0.4,
+  "tail": 4.2,
+  "scenes": [
+    {
+      "id": "hook",
+      "phrases": [
+        { "spk": "A", "hi": "अरे यार... फिर वही सवाल. Coating का rate? PPF कितने का?", "cap": "arre yaar... phir wahi sawal. **Coating ka rate?** PPF kitne ka?" },
+        { "spk": "A", "hi": "Rate भेजा, photos भेजे... फिर कोई जवाब ही नहीं.", "cap": "rate bheja, photos bheje... phir **koi jawab hi nahi.**" },
+        { "spk": "A", "hi": "पता ही नहीं चलता, कितने लोग पूछकर चले गए!", "cap": "pata hi nahi chalta, **kitne log** poochkar chale gaye!" }
+      ]
+    },
+    {
+      "id": "turn",
+      "phrases": [
+        { "spk": "B", "hi": "रुको, रोहन! इसमें मदद हो सकती है.", "cap": "ruko, Rohan! isme **madad** ho sakti hai." },
+        { "spk": "B", "hi": "हम, आई वी इन्फोटेक, बनाते हैं एक simple page — जो आपका काम दिखाए, और booking आसान करे.", "cap": "hum, **IV Infotech,** banate hain ek simple page — jo aapka **kaam dikhaye,** aur **booking aasan** kare." }
+      ]
+    },
+    {
+      "id": "page",
+      "phrases": [
+        { "spk": "B", "hi": "उस page पर — car के size के हिसाब से packages,", "cap": "us page par — car ke size ke hisaab se **packages,**" },
+        { "spk": "B", "hi": "काम के before-after, Google reviews, और WhatsApp का book button.", "cap": "kaam ke **before-after, Google reviews,** aur WhatsApp ka **book button.**" }
+      ]
+    },
+    {
+      "id": "path",
+      "phrases": [
+        { "spk": "A", "hi": "वाह! और customer button दबाए तो?", "cap": "wah! aur customer **button dabaye** to?" },
+        { "spk": "B", "hi": "WhatsApp खुलता है — message पहले से लिखा हुआ: कौन सी car, कौन सा package.", "cap": "WhatsApp khulta hai — **message pehle se likha hua:** kaun si car, kaun sa package." }
+      ]
+    },
+    {
+      "id": "google",
+      "phrases": [
+        { "spk": "B", "hi": "साथ में आपका Google profile भी साफ़-सुथरा — photos, posts, और reviews के जवाब के draft.", "cap": "saath me aapka **Google profile** bhi saaf-suthra — photos, posts, aur **reviews ke jawab** ke draft." }
+      ]
+    },
+    {
+      "id": "list",
+      "phrases": [
+        { "spk": "B", "hi": "और हफ़्ते में एक list — कौन सी enquiry अभी book नहीं हुई.", "cap": "aur hafte me ek **list** — kaun si enquiry **abhi book nahi hui.**" }
+      ]
+    },
+    {
+      "id": "objection",
+      "phrases": [
+        { "spk": "A", "hi": "पर website बनवाने में तो time लगेगा...", "cap": "par website banwane me to **time lagega**..." },
+        { "spk": "B", "hi": "Website नहीं, सिर्फ़ एक page — setup हम करते हैं.", "cap": "**website nahi,** sirf ek page — setup **hum karte hain.**" }
+      ]
+    },
+    {
+      "id": "cta",
+      "phrases": [
+        { "spk": "B", "hi": "देखना चाहेंगे? बस इस chat में 'हाँ' लिख दीजिए.", "cap": "dekhna chahenge? bas is chat me **'haan'** likh dijiye." }
+      ]
+    }
+  ]
+}

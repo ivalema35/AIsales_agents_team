@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Kinetic explainer v2 (1080x1920)</title>
+<style>
+/* v2: tez kinetic typography, ek video = ek hi bhasha ka text, koi logo/brand header nahi.
+   Saari animation CSS me hai, render_video2.py document.getAnimations() ka currentTime set karke exact frame leta hai. */
+:root{--blue:#3D63FF;--cyan:#22D3EE;--red:#FF4D5A;--green:#22C55E;--ink:#060913}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--ink);color:#fff;
+  font-family:"Segoe UI Black","Arial Black",Impact,"Nirmala UI",sans-serif;font-weight:900}
+.bg{position:absolute;inset:0;background:
+  radial-gradient(1100px 900px at 90% -5%,rgba(61,99,255,.34),transparent 62%),
+  radial-gradient(1000px 900px at -15% 105%,rgba(34,211,238,.18),transparent 62%),var(--ink)}
+.grid{position:absolute;inset:0;opacity:.05;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:90px 90px}
+
+/* beats + whip transitions */
+.beat{position:absolute;inset:0;padding:0 84px;opacity:0;
+  animation:bin .26s cubic-bezier(.16,1,.3,1) calc(var(--s) - .2s) both,bout .22s cubic-bezier(.7,0,.84,0) calc(var(--s) + var(--d) - .22s) forwards}
+.beat.first{animation:bout .22s cubic-bezier(.7,0,.84,0) calc(var(--s) + var(--d) - .22s) forwards;opacity:1}
+.beat.last{animation:bin .26s cubic-bezier(.16,1,.3,1) calc(var(--s) - .2s) both}
+@keyframes bin{from{opacity:1;transform:translateX(115%) skewX(-14deg);filter:blur(34px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes bout{from{opacity:1;transform:none;filter:blur(0)}99%{opacity:1}to{opacity:0;transform:translateX(-115%) skewX(14deg);filter:blur(34px)}}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:20;animation:fl .16s linear var(--at) both}
+@keyframes fl{0%{opacity:0}30%{opacity:.85}100%{opacity:0}}
+
+/* type */
+.t{display:block;line-height:.98;letter-spacing:-.035em;text-transform:uppercase}
+.xl{font-size:176px}.lg{font-size:140px}.md{font-size:100px}.sm{font-size:64px}
+.it{font-style:italic}
+.grad{background:linear-gradient(90deg,#7FA0FF,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.red{color:var(--red)}.grn{color:var(--green)}
+.w{display:inline-block;transform-origin:left center;animation:slam .42s cubic-bezier(.2,1.1,.3,1) both;animation-delay:calc(var(--s) + var(--t,0s))}
+@keyframes slam{0%{opacity:0;transform:scale(2.4) skewX(-8deg);filter:blur(22px)}55%{opacity:1;transform:scale(.95) skewX(-8deg);filter:blur(0)}100%{opacity:1;transform:scale(1) skewX(-8deg)}}
+.up{display:block;animation:up .5s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--s) + var(--t,0s))}
+@keyframes up{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+.pop{display:inline-block;animation:pop .45s cubic-bezier(.2,1.5,.3,1) both;animation-delay:calc(var(--s) + var(--t,0s))}
+@keyframes pop{from{opacity:0;transform:scale(.2) rotate(-12deg)}to{opacity:1;transform:none}}
+.ctx{display:inline-block;margin-top:112px;font:700 40px/1 Bahnschrift,"Segoe UI",sans-serif;letter-spacing:.16em;text-transform:uppercase;border:2.5px solid rgba(255,255,255,.35);border-radius:999px;padding:20px 38px;color:rgba(255,255,255,.92)}
+
+/* B1 */
+.b1 .stack{margin-top:430px}
+.chk{position:absolute;right:84px;top:360px;width:190px;height:190px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-size:120px;box-shadow:0 0 0 0 rgba(34,197,94,.5),0 26px 70px rgba(34,197,94,.45);animation:pop .5s cubic-bezier(.2,1.5,.3,1) both,ring 1.2s ease-out infinite;animation-delay:calc(var(--s) + 1.1s),calc(var(--s) + 1.6s)}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5),0 26px 70px rgba(34,197,94,.45)}100%{box-shadow:0 0 0 70px rgba(34,197,94,0),0 26px 70px rgba(34,197,94,.45)}}
+.ads{position:absolute;left:84px;right:84px;bottom:150px;height:360px}
+.ad{position:absolute;bottom:0;width:430px;height:300px;border-radius:40px;background:linear-gradient(135deg,rgba(61,99,255,.9),rgba(34,211,238,.9));box-shadow:0 30px 80px rgba(0,0,0,.5);animation:adin .8s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--s) + var(--t,0s));overflow:hidden}
+.ad::before{content:"Sponsored";position:absolute;left:30px;top:24px;font:700 28px Bahnschrift,sans-serif;letter-spacing:.06em;color:rgba(255,255,255,.85)}
+.ad::after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;background:rgba(255,255,255,.2);clip-path:polygon(0 100%,0 45%,10% 45%,10% 12%,26% 12%,26% 50%,38% 50%,38% 25%,56% 25%,56% 58%,70% 58%,70% 32%,86% 32%,86% 100%)}
+@keyframes adin{from{opacity:0;transform:translateY(300px) rotate(var(--r,0deg))}to{opacity:1;transform:translateY(0) rotate(var(--r,0deg))}}
+
+/* B2 bubbles */
+.b2 .stack{margin-top:150px}
+.bub{position:absolute;height:130px;border-radius:44px;background:#fff;animation:bpop .32s cubic-bezier(.2,1.5,.3,1) both;animation-delay:calc(var(--s) + var(--t,0s));transform-origin:var(--o,left) bottom}
+.bub.g{background:#25D366}
+.bub i{position:absolute;left:34px;top:38px;height:18px;border-radius:9px;background:rgba(6,9,19,.16);width:58%}
+.bub i+i{top:76px;width:34%}
+@keyframes bpop{from{opacity:0;transform:scale(.3) translateY(60px)}to{opacity:1;transform:none}}
+.count{position:absolute;right:84px;top:640px;z-index:3;background:var(--red);border-radius:999px;padding:6px 52px 14px;font-size:140px;letter-spacing:-.03em;box-shadow:0 30px 80px rgba(255,77,90,.55);animation:pop .45s cubic-bezier(.2,1.5,.3,1) both,shakey .5s ease-in-out infinite;animation-delay:calc(var(--s) + 1.4s),calc(var(--s) + 1.9s)}
+@keyframes shakey{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+
+/* B3 */
+.b3 .q{position:absolute;right:-60px;top:260px;font-size:1500px;line-height:1;color:var(--red);opacity:.20;animation:qin .6s cubic-bezier(.2,1.2,.3,1) both,shakey 1s ease-in-out infinite;animation-delay:calc(var(--s) + .1s),calc(var(--s) + .8s)}
+@keyframes qin{from{opacity:0;transform:scale(.4) rotate(-20deg)}to{opacity:.2;transform:none}}
+.b3 .stack{margin-top:360px;position:relative}
+.b3 .sub{margin-top:70px;font-size:76px;color:rgba(255,255,255,.85)}
+
+/* B4 */
+.b4 .stack{margin-top:300px}
+.house{display:block;width:300px;height:240px;margin:0 0 50px;overflow:visible}
+.house path{fill:none;stroke:url(#hg);stroke-width:16;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.1s ease-in-out both;animation-delay:calc(var(--s) + 1.1s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* B5 rows */
+.b5 .stack{margin-top:150px}
+.rows{margin-top:70px;position:relative}
+.row{display:flex;align-items:center;gap:44px;height:200px;margin-bottom:46px;animation:rowin .5s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--s) + var(--t,0s))}
+.row .n{flex:none;width:160px;height:160px;border-radius:50%;display:grid;place-items:center;font-size:84px;background:linear-gradient(135deg,var(--blue),var(--cyan));box-shadow:0 20px 60px rgba(61,99,255,.5)}
+.row .l{font-size:96px;letter-spacing:-.03em;line-height:1;text-transform:uppercase;font-style:italic}
+.row.done .n{background:var(--green);box-shadow:0 20px 60px rgba(34,197,94,.55);animation:ring2 1.1s ease-out infinite;animation-delay:calc(var(--s) + var(--t,0s) + .5s)}
+@keyframes ring2{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}100%{box-shadow:0 0 0 60px rgba(34,197,94,0)}}
+@keyframes rowin{from{opacity:0;transform:translateX(900px) skewX(-14deg);filter:blur(24px)}to{opacity:1;transform:none;filter:blur(0)}}
+.rail{position:absolute;left:79px;top:80px;width:6px;height:700px;border-radius:3px;background:linear-gradient(var(--cyan),var(--blue));transform-origin:top;animation:railg 3.4s linear both;animation-delay:calc(var(--s) + var(--rs,.7s));opacity:.55}
+@keyframes railg{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+/* B6 */
+.b6 .stack{margin-top:150px}
+.for{margin-top:34px;font:700 54px/1.1 Bahnschrift,"Segoe UI",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.phone{position:absolute;left:230px;top:820px;width:620px;height:1300px;border-radius:84px;background:#fff;border:16px solid #0b1020;overflow:hidden;color:#0b1020;box-shadow:0 -10px 120px rgba(61,99,255,.55);animation:phup .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--s) + .5s)}
+@keyframes phup{from{transform:translateY(900px) rotate(4deg)}to{transform:none}}
+.phone .top{height:330px;background:linear-gradient(160deg,var(--blue),var(--cyan));position:relative}
+.phone .top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:rgba(255,255,255,.28);clip-path:polygon(0 100%,0 50%,10% 50%,10% 20%,26% 20%,26% 55%,38% 55%,38% 28%,56% 28%,56% 60%,70% 60%,70% 36%,86% 36%,86% 100%)}
+.phone .pad{padding:36px 40px;font-family:"Segoe UI",sans-serif}
+.phone h4{margin:0;font:900 56px/1 "Segoe UI Black",sans-serif;letter-spacing:-.03em}
+.phone p{margin:10px 0 24px;font:600 34px "Segoe UI",sans-serif;color:#5a6483}
+.ch{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}.ch i{font:800 28px "Segoe UI",sans-serif;font-style:normal;background:#eef2ff;color:#1a3ec1;padding:8px 22px;border-radius:99px}
+.f{border:2.5px solid #e3e8f5;border-radius:22px;padding:24px 28px;color:#9aa3bd;font:600 34px "Segoe UI",sans-serif;margin-bottom:18px}
+.go{background:var(--blue);color:#fff;border-radius:26px;text-align:center;padding:28px;font:800 38px "Segoe UI",sans-serif}
+.days{position:absolute;right:70px;top:700px;z-index:4;transform:rotate(-7deg);background:var(--blue);border-radius:36px;padding:14px 50px 26px;box-shadow:0 30px 80px rgba(61,99,255,.6);animation:pop .5s cubic-bezier(.2,1.5,.3,1) both;animation-delay:calc(var(--s) + 1.5s)}
+.days b{display:block;font-size:150px;letter-spacing:-.04em;line-height:1}.days span{display:block;font:800 48px Bahnschrift,sans-serif;letter-spacing:.18em;margin-top:-8px}
+
+/* B7 */
+.b7 .stack{margin-top:300px}
+.yes{font-size:520px;line-height:.86;margin-left:-20px}
+.wa{display:inline-flex;align-items:center;gap:30px;margin-top:70px;background:#14A74F;border-radius:60px;padding:40px 80px;font-size:84px;letter-spacing:-.02em;box-shadow:0 30px 90px rgba(20,167,79,.55);animation:up .6s cubic-bezier(.16,1,.3,1) both,beat 1.1s ease-in-out infinite;animation-delay:calc(var(--s) + 1.1s),calc(var(--s) + 1.8s)}
+.wa svg{width:96px;height:96px}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.cta-sub{margin-top:50px;font:700 52px Bahnschrift,"Segoe UI",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.88)}
+.sign{position:absolute;left:0;right:0;bottom:90px;text-align:center;font:700 38px Bahnschrift,"Segoe UI",sans-serif;letter-spacing:.24em;color:rgba(255,255,255,.55);text-transform:uppercase}
+.fine{position:absolute;left:84px;bottom:60px;font:600 30px Bahnschrift,"Segoe UI",sans-serif;color:rgba(255,255,255,.5)}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="grid"></div>
+
+<!-- B1 -->
+<section class="beat first b1" style="--s:@@S1@@s;--d:@@D1@@s">
+  <div class="ctx up" style="--t:.0s">{{ctx}}</div>
+  <div class="stack">
+    <span class="t xl it"><span class="w" style="--t:.15s">{{b1a}}</span></span>
+    <span class="t xl it"><span class="w grad" style="--t:.45s">{{b1b}}</span></span>
+  </div>
+  <div class="chk">✓</div>
+  <div class="ads">
+    <div class="ad" style="left:0;--t:.9s;--r:-5deg"></div>
+    <div class="ad" style="left:215px;--t:1.05s;--r:2deg;filter:hue-rotate(-30deg)"></div>
+    <div class="ad" style="right:0;--t:1.2s;--r:6deg"></div>
+  </div>
+</section>
+
+<!-- B2 -->
+<section class="beat b2" style="--s:@@S2@@s;--d:@@D2@@s">
+  <div class="stack">
+    <span class="t lg it"><span class="w" style="--t:.1s">{{b2a}}</span></span>
+    <span class="t lg it"><span class="w" style="--t:.3s">{{b2b}}</span> <span class="w red" style="--t:.5s">{{b2c}}</span></span>
+  </div>
+  <div class="count">99+</div>
+  @@BUBBLES@@
+</section>
+
+<!-- B3 -->
+<section class="beat b3" style="--s:@@S3@@s;--d:@@D3@@s">
+  <div class="q">?</div>
+  <div class="stack">
+    <span class="t xl it"><span class="w" style="--t:.1s">{{b3a}}</span></span>
+    <span class="t xl it"><span class="w" style="--t:.3s">{{b3b}}</span></span>
+    <span class="t xl it red"><span class="w" style="--t:.5s">{{b3c}}</span></span>
+    <span class="t sub up" style="--t:@@T3@@s">{{b3d}}</span>
+  </div>
+</section>
+
+<!-- B4 -->
+<div class="flash" style="--at:calc(@@S4@@s - .12s)"></div>
+<section class="beat b4" style="--s:@@S4@@s;--d:@@D4@@s">
+  <div class="stack">
+    <svg class="house" viewBox="0 0 300 240" aria-hidden="true"><defs><linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="#7FA0FF"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs><path d="M20 120 L150 18 L280 120 M52 100 V222 H248 V100 M124 222 V150 H176 V222"/></svg>
+    <span class="t lg it"><span class="w" style="--t:@@W1@@s">{{b4a}}</span> <span class="w" style="--t:@@W2@@s">{{b4b}}</span></span>
+    <span class="t lg it"><span class="w" style="--t:@@W3@@s">{{b4c}}</span> <span class="w" style="--t:@@W4@@s">{{b4d}}</span></span>
+    <span class="t xl it"><span class="w grad" style="--t:@@W5@@s">{{b4e}}</span></span>
+  </div>
+</section>
+
+<!-- B5 -->
+<section class="beat b5" style="--s:@@S5@@s;--d:@@D5@@s">
+  <div class="stack">
+    <span class="t md it"><span class="w" style="--t:.05s">{{b5t1}}</span> <span class="w grad" style="--t:.2s">{{b5t2}}</span></span>
+  </div>
+  <div class="rows">
+    <div class="rail" style="--rs:@@R1@@s"></div>
+    <div class="row" style="--t:@@R1@@s"><div class="n">1</div><div class="l">{{b5r1}}</div></div>
+    <div class="row" style="--t:@@R2@@s"><div class="n">2</div><div class="l">{{b5r2}}</div></div>
+    <div class="row" style="--t:@@R3@@s"><div class="n">3</div><div class="l">{{b5r3}}</div></div>
+    <div class="row done" style="--t:@@R4@@s"><div class="n">✓</div><div class="l grn">{{b5r4}}</div></div>
+  </div>
+</section>
+
+<!-- B6 -->
+<section class="beat b6" style="--s:@@S6@@s;--d:@@D6@@s">
+  <div class="stack">
+    <span class="t xl it"><span class="w" style="--t:.05s">{{b6a}}</span></span>
+    <span class="t md it"><span class="w grad" style="--t:.25s">{{b6b}}</span></span>
+    <div class="for up" style="--t:.55s">{{b6c}}</div>
+  </div>
+  <div class="days"><b>{{b6d}}</b><span>{{b6e}}</span></div>
+  <div class="phone">
+    <div class="top"></div>
+    <div class="pad"><h4>Riverview Heights</h4><p>Mota Varachha, Surat</p>
+      <div class="ch"><i>Phase C</i><i>D</i><i>E2</i><i>F</i><i>II</i></div>
+      <div class="f">Your name</div><div class="f">Mobile number</div><div class="go">Book a site visit</div></div>
+  </div>
+</section>
+
+<!-- B7 -->
+<section class="beat last b7" style="--s:@@S7@@s;--d:@@D7@@s">
+  <div class="stack">
+    <span class="t lg it"><span class="w" style="--t:.1s">{{b7a}}</span></span>
+    <span class="t yes it"><span class="w grad" style="--t:.3s">{{b7b}}</span></span>
+  </div>
+  <div class="wa"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2Zm4.500 12.600c-.2.600-1.200 1.100-1.700 1.200-.400.100-1 .100-3.100-.800-2.500-1.100-4.100-3.600-4.200-3.800-.100-.200-1-1.300-1-2.500s.600-1.800.9-2.100c.2-.2.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 1.900c.1.200.1.400 0 .600l-.4.600c-.200.200-.4.400-.2.700.2.300.800 1.300 1.800 2.100 1.200 1 2.200 1.300 2.500 1.500.3.100.5.100.7-.1l.9-1.100c.2-.3.4-.2.7-.1l1.800.9c.3.100.5.200.6.300.1.300.1.800-.1 1.400Z"/></svg>{{b7c}}</div>
+  <div class="cta-sub up" style="--t:@@T7@@s">{{b7d}}</div>
+  <div class="sign">{{sign}}</div>
+</section>
+</body>
+</html>

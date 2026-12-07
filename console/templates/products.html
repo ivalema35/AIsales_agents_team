@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Products - Agent Console{% endblock %}
+{% block kicker %}What the agent can sell{% endblock %}
+{% block header %}Products{% endblock %}
+{% block actions %}
+<label class="search glass-soft" for="product-search">{{ icon('search') }}<span class="sr-only">Search products</span>
+  <input id="product-search" type="search" placeholder="Search products" autocomplete="off" data-filter-target=".product-card" data-filter-count="#product-count">
+</label>
+{% endblock %}
+
+{% block main %}
+{% set icons = {'ai-automation': 'spark', 'whatsapp-auto-reply': 'chat', 'custom-crm-erp': 'layers', 'institute-management': 'book', 'websites': 'globe',
+                'mobile-apps': 'phone', 'e-commerce': 'bag', 'digital-marketing': 'trend', 'booking-pos': 'calendar', 'ui-ux-design': 'pen', 'web-hosting': 'server'} %}
+<p class="lede"><span id="product-count" class="num">{{ products|length }}</span> products. The agent never quotes prices: it says a colleague will confirm.</p>
+{% if products %}
+<section class="cards" aria-label="Products">
+  {% for p in products %}
+  <article class="tile glass product-card tone-{{ (loop.index0 % 4) + 1 }}">
+    <header>
+      <span class="clay">{{ icon(icons.get(p.key, 'package')) }}</span>
+      <h2>{{ p.data.name or p.key }}</h2>
+      <p class="tagline">{{ p.data.tagline }}</p>
+    </header>
+    {% if p.data.description %}<p class="desc">{{ p.data.description }}</p>{% endif %}
+    {% if p.data.buyers %}
+    <ul class="chips" aria-label="Typical buyers">{% for b in p.data.buyers %}<li class="chip neutral">{{ b }}</li>{% endfor %}</ul>
+    {% endif %}
+    <footer class="card-foot">
+      <span><strong class="num">{{ p.n_campaigns }}</strong> active campaign{{ '' if p.n_campaigns == 1 else 's' }}</span>
+      <span>{% if p.n_leads %}<a class="plain" href="{{ url_for('leads', product=p.data.name) }}">{% endif %}<strong class="num">{{ p.n_leads }}</strong> lead{{ '' if p.n_leads == 1 else 's' }}{% if p.n_leads %}</a>{% endif %}</span>
+      {# Sirf https link dikhao: agent ne galti se kuch aur likh diya to bhi javascript: jaisa link page me nahi aayega #}
+      {% if p.data.url and p.data.url is string and p.data.url.startswith('https://') %}<a class="card-link" href="{{ p.data.url }}" target="_blank" rel="noopener noreferrer">Website {{ icon('external') }}</a>{% endif %}
+    </footer>
+  </article>
+  {% endfor %}
+</section>
+<p class="muted no-match" hidden>No product matches your search.</p>
+{% else %}
+<div class="tile glass empty">{{ icon('package') }}<h3>No products yet</h3><p>The agent adds the products it can sell here.</p></div>
+{% endif %}
+{% endblock %}

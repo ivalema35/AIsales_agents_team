@@ -1,0 +1,315 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Leads - Agent Console{% endblock %}
+{% block kicker %}{{ total }} lead{{ '' if total == 1 else 's' }}{% endblock %}
+{% block header %}Leads{% endblock %}
+{% block actions %}
+{% if total %}
+<label class="search glass-soft" for="lead-search">{{ icon('search') }}<span class="sr-only">Search leads</span>
+  <input id="lead-search" type="search" placeholder="Search leads" autocomplete="off" data-filter-target=".lead-item" data-filter-count="#lead-count">
+</label>
+{% endif %}
+<a class="btn primary small add-lead" href="{{ url_for('lead_new') }}">{{ icon('plus') }}<span>Add lead</span></a>
+{% endblock %}
+
+{% block main %}
+{# Macros block ke andar hain taaki Jinja unhe dekh sake. #}
+{% macro grade_label(g) -%}{{ ('Grade ' ~ g) if g in ('A', 'B', 'C') else ('Rejected' if g == 'X' else 'Not graded') }}{%- endmacro %}
+{% macro grade_badge(g, big=false) -%}
+<span class="grade g-{{ g|lower if g else 'none' }}{{ ' big' if big }}" role="img" aria-label="{{ grade_label(g) }}">{{ g if g in ('A', 'B', 'C') else ('x' if g == 'X' else '-') }}</span>
+{%- endmacro %}
+{# Lambi text: pehle sirf shuruaat dikhao, baaki "Read more" se (<details>, bina JavaScript ke). #}
+{% macro clip(t, n=240) -%}
+{%- if t|length > n -%}<details class="clip"><summary><span class="clip-head">{{ t[:n] }}... </span><span class="clip-link when-closed">Read more</span><span class="clip-link when-open">Show less</span></summary><div class="clip-full">{{ t }}</div></details>{%- else -%}{{ t }}{%- endif -%}
+{%- endmacro %}
+{# WhatsApp jaise tick glyphs, inline SVG (koi image / font / CDN nahi). 1 = ek tick, 2 = do tick, 2blue = nili do tick (read), check = pura hua, dot = hua, x = fail, - = abhi nahi #}
+{% macro tick(g) -%}
+{%- if g == '2' or g == '2blue' -%}<svg class="tick t2{{ ' blue' if g == '2blue' }}" viewBox="0 0 18 11" aria-hidden="true" focusable="false"><path d="M1.5 6.2l3.3 3.3L11 1.8M6.8 6.2l3.3 3.3L16.3 1.8"/></svg>
+{%- elif g == '1' or g == 'check' -%}<svg class="tick t1" viewBox="0 0 12 11" aria-hidden="true" focusable="false"><path d="M1.5 6.2l3.3 3.3L10.5 1.8"/></svg>
+{%- elif g == 'x' -%}<svg class="tick tx" viewBox="0 0 11 11" aria-hidden="true" focusable="false"><path d="M2 2l7 7M9 2l-7 7"/></svg>
+{%- elif g == 'dot' -%}<svg class="tick td" viewBox="0 0 11 11" aria-hidden="true" focusable="false"><circle cx="5.5" cy="5.5" r="3.6"/></svg>
+{%- else -%}<span class="tick-none" aria-hidden="true">&ndash;</span>
+{%- endif -%}
+{%- endmacro %}
+{% macro tier_chip(l) -%}
+<span class="chip {{ l.tier_chip }}">{{ l.tier_label }}{% if l.hunger_score is not none %} {{ l.hunger_score }}/10{% endif %}</span>
+{%- endmacro %}
+
+{% if not total %}
+<div class="tile glass empty">{{ icon('users') }}<h3>No leads yet</h3>
+  <p>Leads are real businesses the agent found with proof that they need what you sell. Each one shows why, what happened so far and how to reach them.</p>
+  <p class="muted">Start a campaign and the agent adds them here. Nobody is contacted before you approve.</p>
+</div>
+{% else %}
+<nav class="msg-tabs{{ ' on-detail' if explicit }}" aria-label="Filter by what happened">
+  {% for k, label, count in msg_tabs %}
+  <a class="chip-link" href="{{ link(msg=k, lead=None) }}" {% if cur.msg == k %}aria-current="true"{% endif %}>{{ label }} <span class="count num">{{ count }}</span></a>
+  {% endfor %}
+</nav>
+
+<form class="filter-bar{{ ' on-detail' if explicit }}" method="get" action="{{ url_for('leads') }}" data-autosubmit>
+  {% if cur.msg != 'all' %}<input type="hidden" name="msg" value="{{ cur.msg }}">{% endif %}
+  {% if cur.day %}<input type="hidden" name="day" value="{{ cur.day }}">{% endif %}
+  {% if cur.stage != 'all' %}<input type="hidden" name="stage" value="{{ cur.stage }}">{% endif %}
+  {% if cur.product != 'all' %}<input type="hidden" name="product" value="{{ cur.product }}">{% endif %}
+  {% if cur.tier != 'all' and not tier_tabs %}<input type="hidden" name="tier" value="{{ cur.tier }}">{% endif %}
+  <label><span>Campaign</span><select name="campaign"><option value="all">All campaigns</option>
+    {% for ref, v in campaign_opts.items() %}<option value="{{ ref }}" {{ 'selected' if sel_campaign|lower == ref|lower }}>{{ v[0] }} ({{ v[1] }})</option>{% endfor %}</select></label>
+  <label><span>City</span><select name="city"><option value="all">All cities</option>
+    {% for name, count in cities %}<option value="{{ name }}" {{ 'selected' if cur.city|lower == name|lower }}>{{ name }} ({{ count }})</option>{% endfor %}</select></label>
+  <label><span>Grade</span><select name="grade"><option value="all">Any grade</option>
+    {% for g, label in grade_tabs if g != 'all' %}<option value="{{ g }}" {{ 'selected' if cur.grade == g }}>{{ label }} ({{ grade_counts[g] }})</option>{% endfor %}</select></label>
+  <label><span>Status</span><select name="status"><option value="all">Any status</option>
+    {% for st, v in status_opts.items() %}<option value="{{ st }}" {{ 'selected' if cur.status == st }}>{{ v[0] }} ({{ v[1] }})</option>{% endfor %}</select></label>
+  {% if tier_tabs %}<label><span>Interest</span><select name="tier"><option value="all">Any</option>
+    {% for t, label in tier_tabs if t != 'all' %}<option value="{{ t }}" {{ 'selected' if cur.tier == t }}>{{ label }} ({{ tier_counts[t] }})</option>{% endfor %}</select></label>{% endif %}
+  <label><span>Order</span><select name="sort"><option value="best">Best leads first</option><option value="recent" {{ 'selected' if cur.sort == 'recent' }}>Latest message first</option></select></label>
+  <button class="btn small" type="submit">Apply</button>
+  {% if filtered %}<a class="link" href="{{ url_for('leads') }}">Clear filters</a>{% endif %}
+</form>
+{% if cur.day or cur.stage != 'all' or cur.product != 'all' %}
+<p class="muted small">Also filtered by:{% if cur.day %} messaged on {{ cur.day }}.{% endif %}{% if cur.stage != 'all' %} stage "{{ stage_label }}".{% endif %}{% if cur.product != 'all' %} product "{{ cur.product }}".{% endif %}</p>
+{% endif %}
+
+<div class="leads-layout{{ ' show-detail' if explicit }}">
+  <section class="tile glass lead-list" aria-label="Leads">
+    <p class="list-meta"><span id="lead-count" class="num">{{ leads|length }}</span> shown{% if capped %}. Only the {{ limit }} most recently updated leads are loaded.{% endif %}</p>
+    {% if leads %}
+    <ul>
+      {% for l in leads %}
+      <li class="lead-item">
+        <a class="lead-row{{ ' sel' if selected and l.id == selected.id }}" href="{{ link(lead=l.id) }}" {% if explicit and selected and l.id == selected.id %}aria-current="true"{% endif %}>
+          <span class="avatar clay tone-{{ (loop.index0 % 4) + 1 }}" aria-hidden="true">{{ l.initials }}</span>
+          <span class="lead-main"><strong>{{ l.name }}</strong><small>{{ l.city }}</small>
+            <small class="state-line st-{{ l.state.cls }}">{% if l.state.tick %}{{ tick(l.state.tick) }}{% endif %}<span>{{ l.state.label }}</span>{% if l.state.when %}<span class="muted num">{{ l.state.when }}</span>{% endif %}</small></span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="muted no-match" hidden>No lead matches your search.</p>
+    {% else %}
+    <div class="empty compact">{{ icon('users') }}<h3>No leads match these filters</h3><p><a href="{{ url_for('leads') }}">Show all leads</a></p></div>
+    {% endif %}
+  </section>
+
+  <article class="lead-detail" id="lead-detail" tabindex="-1" aria-label="Lead details"{% if explicit %} data-explicit="1"{% endif %}>
+    {% if selected %}{% set l = selected %}
+    <a class="back-link" href="{{ link(lead=None) }}">{{ icon('chev-left') }}<span>All leads</span></a>
+
+    <section class="tile glass lead-head tone-1">
+      <span class="avatar clay" aria-hidden="true">{{ l.initials }}</span>
+      <div class="head-main">
+        <h2>{{ l.name }}</h2>
+        <p class="muted sub">{{ [l.city, l.product]|select|join(' - ') }}</p>
+        <div class="head-meta">
+          <span class="chip {{ l.state.cls }}">{{ l.state.label }}</span>
+          {% if l.tier %}{{ tier_chip(l) }}{% elif l.grade %}<span class="chip neutral">{{ grade_label(l.grade) }}</span>{% endif %}
+          {% if l.camp_id %}<a class="link" href="{{ url_for('campaign_detail', cid=l.camp_id) }}">{{ l.camp_name }}</a>{% elif l.camp_name %}<span class="muted">{{ l.camp_name }}</span>{% endif %}
+          {% if l.language_label %}<span class="chip neutral">{{ l.language_label }} message</span>{% endif %}
+        </div>
+        <div class="head-actions">
+          {% for c in l.contacts if c.href %}<a class="btn small" href="{{ c.href }}"{% if c.href.startswith('http') %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ icon(c.icon) }}<span>{{ c.kind }}</span></a>{% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="tile glass" aria-labelledby="h-jour">
+      <h3 class="tile-title" id="h-jour">Journey</h3>
+      <ol class="stepper">
+        {% for st in l.steps %}
+        <li class="step is-{{ st.state }}"><span class="step-dot" aria-hidden="true">{% if st.state == 'done' %}{{ tick('check') }}{% elif st.state == 'fail' %}{{ tick('x') }}{% endif %}</span>
+          <span class="step-text"><strong>{{ st.label }}</strong><small class="muted num">{{ st.when if st.when else ('' if st.state != 'wait' else 'not yet') }}</small>{% if st.why %}<small class="step-why">{{ st.why }}</small>{% endif %}</span></li>
+        {% endfor %}
+      </ol>
+      {% if l.eng and l.eng.next %}<p class="eng-next"><strong>Next:</strong> {{ l.eng.next }}</p>{% elif l.next_step %}<p class="eng-next"><strong>Next:</strong> {{ l.next_step }}</p>{% endif %}
+    </section>
+
+    <section class="tile glass" aria-labelledby="h-chat">
+      <h3 class="tile-title" id="h-chat">Messages</h3>
+      {% if l.chat %}
+      <div class="wa-chat">
+        {% for m in l.chat %}
+          {% if m.dir == 'day' %}<p class="wa-day"><span>{{ m.body }}</span></p>
+          {% elif m.dir == 'out' %}
+          <div class="wa-msg out">
+            <div class="wa-bubble">
+              {% if m.channel == 'Email' %}<p class="wa-missing">Email sent.</p>
+              {% else %}
+                {% if m.header == 'IMAGE' %}<div class="wa-media">Photo was attached</div>{% elif m.header == 'VIDEO' %}<div class="wa-media">Video was attached</div>{% elif m.header_text %}<p class="wa-head" dir="auto">{{ m.header_text }}</p>{% endif %}
+                {% if m.body %}<p class="wa-text" dir="auto">{{ m.body }}</p>{% else %}<p class="wa-missing">WhatsApp message sent. Its exact words were not saved.</p>{% endif %}
+                {% if m.footer %}<p class="wa-foot" dir="auto">{{ m.footer }}</p>{% endif %}
+              {% endif %}
+              <p class="wa-time num">{{ m.time }}{% if m.tick %} {{ tick(m.tick) }}<span class="sr-only">{{ {'1': 'sent', '2': 'delivered', '2blue': 'seen', 'x': 'not delivered'}[m.tick] }}</span>{% endif %}</p>
+            </div>
+            {% if m.buttons %}<ul class="wa-buttons">{% for btn in m.buttons %}<li dir="auto">{{ btn }}</li>{% endfor %}</ul>{% endif %}
+          </div>
+          {% else %}
+          <div class="wa-msg in{{ ' auto' if m.dir == 'auto' }}"><div class="wa-bubble"><p class="wa-text" dir="auto">{{ m.body }}</p><p class="wa-time num">{{ m.time }}</p></div></div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <p class="muted fine">One grey tick = sent, two grey = delivered, two blue = seen. Left side bubbles are what they wrote or tapped.</p>
+      {% else %}<p class="muted">No message has gone to this lead yet.</p>{% endif %}
+    </section>
+
+    <details class="tile glass full extra">
+      <summary><span class="full-title">More details</span><span class="muted">contacts, history, why this lead, research</span><span class="full-toggle full-show">Show</span><span class="full-toggle full-hide">Hide</span></summary>
+      <div class="full-body">
+    {% if l.journey and l.journey.groups %}
+    <section class="tile glass journey" aria-labelledby="h-jour">
+      <h3 class="tile-title" id="h-jour">Every channel, step by step</h3>
+      <p class="jfar">Furthest so far: <strong>{{ l.journey.furthest }}</strong></p>
+      {% if not l.journey.groups %}{# journey-no-groups #}<p class="muted">No message has gone to this lead yet. When one is sent, every step shows here: sent, delivered, read, replied.</p>{% endif %}
+      <ul class="jgroups">
+        {% for g in l.journey.groups %}
+        <li class="jgroup jg-{{ g.key }}">
+          <div class="jhead"><h4 class="jtitle">{{ g.title }}</h4><span class="chip {{ g.chip }}">{{ g.summary }}</span></div>
+          <ol class="jsteps" aria-label="{{ g.title }} steps">
+            {% for s in g.steps %}
+            <li class="jstep st-{{ s.state }}">
+              <span class="jmark g-{{ s.glyph or 'none' }}" aria-hidden="true">{% if s.glyph %}{{ tick(s.glyph) }}{% endif %}</span>
+              <span class="jtext" aria-hidden="true"><span class="jlabel">{{ s.label }}</span>{% if s.at %}<span class="jat num">{{ s.at }}</span>{% endif %}{% if s.detail and s.state != 'failed' %}<span class="jdetail">{{ s.detail }}</span>{% endif %}</span>
+              <span class="sr-only">{{ s.aria }}</span>
+            </li>
+            {% endfor %}
+          </ol>
+          {% for s in g.steps if s.state == 'failed' and s.detail %}<p class="jreason" aria-hidden="true">{{ s.detail }}</p>{% endfor %}
+          {% if g.note %}<p class="jnote muted small">{{ g.note }}</p>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% if l.journey.groups %}{# journey-fine-print #}<p class="muted fine">Ticks work like WhatsApp: one grey tick = sent, two grey = delivered, two blue = read. A filled circle means we have proof it happened; an empty one means not yet.</p>{% endif %}
+    </section>
+    {% endif %}
+
+    {% if l.eng %}
+    <section class="tile glass engage" aria-labelledby="h-eng">
+      <h3 class="tile-title" id="h-eng">Since we messaged them</h3>
+      <p class="eng-head"><span class="chip {{ l.eng.chip }}">{{ l.eng.label }}</span> {{ l.eng.headline }}</p>
+      {% if l.eng.next %}<p class="eng-next"><strong>Next:</strong> {{ l.eng.next }}</p>{% endif %}
+      {% if l.eng.signals %}<ol class="timeline">{% for s in l.eng.signals %}<li><span class="when num">{{ s.when or '-' }}</span><p>{{ s.text }}</p></li>{% endfor %}</ol>{% endif %}
+      <p class="muted fine">Updated {{ l.eng.updated or '-' }}. Only what happened after the message was sent. Page and video views come from our own web log, message status from WhatsApp.</p>
+    </section>
+    {% endif %}
+
+    <section class="tile glass standing" aria-labelledby="h-stand">
+      <h3 class="tile-title" id="h-stand">Where it stands</h3>
+      <dl class="stand-grid">
+        <div><dt>Campaign</dt><dd>{{ l.campaign or l.campaign_key or '-' }}{% if l.campaign or l.campaign_key %} <a class="link" href="{{ url_for('campaigns') }}">View</a>{% endif %}</dd></div>
+        <div><dt>Stage</dt><dd>{{ l.stage }}</dd></div>
+        <div><dt>Next step</dt><dd>{{ l.next_step or '-' }}</dd></div>
+      </dl>
+      {% if l.page %}
+      <p class="page-line"><span class="chip {{ 'ok' if l.page.views else 'idle' }}">{{ ('Opened ' ~ l.page.views ~ ' time' ~ ('' if l.page.views == 1 else 's') ~ (', last ' ~ l.page.last if l.page.last else '')) if l.page.views else 'Page not opened yet' }}</span> <a class="link" href="{{ l.page.url }}" target="_blank" rel="noopener noreferrer">View their page</a></p>
+      {% endif %}
+      <h4 class="sub-title">What happened so far</h4>
+      {% if l.history %}
+      <ol class="timeline">{% for h in l.history %}<li><span class="when num" title="{{ h.date }}">{{ h.label or '-' }}</span><p>{{ h.text }}</p></li>{% endfor %}</ol>
+      {% else %}<p class="muted">Nothing yet. The agent adds every step here: found, checked, messaged, replied.</p>{% endif %}
+    </section>
+
+    {% if l.why %}
+    <section class="tile glass" aria-labelledby="h-why">
+      <h3 class="tile-title" id="h-why">Why they may need us</h3>
+      <ul class="facts">{% for w in l.why %}<li><span class="mark ok" aria-hidden="true">{{ icon('check') }}</span><div class="txt">{{ w }}</div></li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+
+    {% if l.best_angle or l.best_channel %}
+    <section class="tile glass spotlight" aria-labelledby="h-plan">
+      <h3 class="kicker" id="h-plan">{{ icon('spark') }}<span>First message idea</span></h3>
+      {% if l.best_angle %}<div class="plan-angle">{{ clip(l.best_angle, 230) }}</div>{% endif %}
+      {% if l.best_channel %}<div class="plan-channel"><span class="kicker">Best channel</span><div>{{ clip(l.best_channel, 150) }}</div></div>{% endif %}
+      <p class="muted small">This is only an idea from research. The messages actually sent are shown under Messages.</p>
+    </section>
+    {% endif %}
+
+    <section class="tile glass" aria-labelledby="h-contacts">
+      <h3 class="tile-title" id="h-contacts">How to reach them</h3>
+      {% if l.contacts %}
+      <ul class="contacts">
+        {% for c in l.contacts %}
+        <li class="contact">
+          <span class="feed-icon" aria-hidden="true">{{ icon(c.icon) }}</span>
+          <div class="contact-body">
+            <span class="contact-kind">{{ c.kind }}</span>
+            <p class="contact-value">{% if c.href %}<a href="{{ c.href }}"{% if c.href.startswith('http') %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ c.value }}</a>{% else %}{{ c.value }}{% endif %}</p>
+          </div>
+          {% if c.source %}<a class="src" href="{{ c.source }}" target="_blank" rel="noopener noreferrer">Source {{ icon('external') }}</a>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}<p class="muted">No contact found yet.</p>{% endif %}
+    </section>
+
+    {# Poora research band dabbe me: DB me sab saved hai, par screen par tab hi khulta hai jab owner kholna chahe. #}
+    <details class="tile glass full">
+      <summary><span class="full-title">Full research</span><span class="muted">evidence, risks and what is still unknown</span><span class="full-toggle full-show">Show</span><span class="full-toggle full-hide">Hide</span></summary>
+      <div class="full-body">
+        {% if l.tier or l.hunger_reasons or l.hunger_gaps %}
+        <section aria-labelledby="h-hunger">
+          <div class="hunger-head">
+            <div>
+              <h3 class="tile-title" id="h-hunger">Hunger check</h3>
+              <p class="muted small">How much this business feels the problem we solve, judged from public evidence only.</p>
+            </div>
+            {% if l.hunger_score is not none %}<div class="score" role="img" aria-label="Hunger score {{ l.hunger_score }} out of 10"><strong class="num">{{ l.hunger_score }}</strong><span>/10</span>{% if l.tier %}<span class="chip {{ l.tier_chip }}">{{ l.tier_label }}</span>{% endif %}</div>{% endif %}
+          </div>
+          {% if l.hunger_reasons %}
+          <ul class="facts">{% for r in l.hunger_reasons %}<li><span class="mark {{ 'warn' if r.startswith('-') else 'ok' }}" aria-hidden="true">{{ icon('alert' if r.startswith('-') else 'check') }}</span><div class="txt">{{ clip(r, 260) }}</div></li>{% endfor %}</ul>
+          {% endif %}
+          {% if l.hunger_gaps %}
+          <h4 class="sub-title">Still unknown</h4>
+          <ul class="facts">{% for g in l.hunger_gaps %}<li><span class="mark warn" aria-hidden="true">{{ icon('alert') }}</span><div class="txt">{{ clip(g, 260) }}</div></li>{% endfor %}</ul>
+          {% endif %}
+          {% if l.proof_level %}<p class="muted small proof">{{ l.proof_level }}</p>{% endif %}
+        </section>
+        {% endif %}
+
+        <section aria-labelledby="h-saw">
+          <h3 class="tile-title" id="h-saw">What the agent saw</h3>
+          {% if l.facts %}
+          <ul class="facts">{% for f in l.facts %}<li><span class="mark ok" aria-hidden="true">{{ icon('check') }}</span><div class="txt">{{ clip(f, 260) }}</div></li>{% endfor %}</ul>
+          {% else %}<p class="muted">No evidence recorded yet.</p>{% endif %}
+          {% if l.assumptions %}
+          <h4 class="sub-title">Not proven - assumptions</h4>
+          <ul class="facts">{% for a in l.assumptions %}<li><span class="mark warn" aria-hidden="true">{{ icon('alert') }}</span><div class="txt">{{ clip(a, 200) }}</div></li>{% endfor %}</ul>
+          {% endif %}
+        </section>
+
+        <section aria-labelledby="h-fit">
+          <h3 class="tile-title" id="h-fit">Fit and risks</h3>
+          {% if l.case_for %}<h4 class="sub-title first">Why it fits</h4><div class="txt">{{ clip(l.case_for, 420) }}</div>{% endif %}
+          {% if l.case_against %}<h4 class="sub-title">What could go wrong</h4><div class="txt">{{ clip(l.case_against, 420) }}</div>{% endif %}
+          {% if not (l.case_for or l.case_against) %}<p class="muted">No assessment recorded yet.</p>{% endif %}
+        </section>
+
+        {% if l.legal_name or l.decision_maker or l.size_cues or l.ability_to_pay or l.resistance or l.grade or l.contacts or l.language_note %}
+        <section aria-labelledby="h-more">
+          <h3 class="tile-title" id="h-more">More facts</h3>
+          <dl class="kv">
+            {% if l.legal_name and l.legal_name != l.name %}<div><dt>Legal name</dt><dd>{{ l.legal_name }}</dd></div>{% endif %}
+            {% if l.language_note %}<div><dt>Message language</dt><dd>{{ l.language_label or 'Not decided' }}: {{ clip(l.language_note, 240) }}</dd></div>{% endif %}
+            {% if l.grade %}<div><dt>Research grade</dt><dd>{{ grade_label(l.grade) }}</dd></div>{% endif %}
+            {% if l.decision_maker %}<div><dt>Decision maker</dt><dd>{{ clip(l.decision_maker, 240) }}</dd></div>{% endif %}
+            {% if l.ability_to_pay %}<div><dt>Ability to pay</dt><dd>{{ clip(l.ability_to_pay, 240) }}</dd></div>{% endif %}
+            {% if l.resistance %}<div><dt>Resistance</dt><dd>{{ clip(l.resistance, 240) }}</dd></div>{% endif %}
+            {% if l.size_cues %}<div><dt>Size</dt><dd>{{ clip(l.size_cues, 240) }}</dd></div>{% endif %}
+            {% for c in l.contacts if c.note %}<div><dt>{{ c.kind }} note</dt><dd>{{ clip(c.note, 240) }}</dd></div>{% endfor %}
+          </dl>
+        </section>
+        {% endif %}
+      </div>
+    </details>
+
+      </div>
+    </details>
+
+    {% if l.note or l.researched %}<p class="muted small foot-note">{% if l.researched %}Researched {{ l.researched }}. {% endif %}{{ l.note }}</p>{% endif %}
+    {% else %}
+    <div class="tile glass empty">{{ icon('users') }}<h3>Select a lead</h3><p>Pick a lead on the left to see why, what happened so far and how to reach them.</p></div>
+    {% endif %}
+  </article>
+</div>
+{% endif %}
+{% endblock %}

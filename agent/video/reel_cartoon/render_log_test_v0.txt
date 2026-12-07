@@ -1,0 +1,13 @@
+fonts loaded: Poppins 500, Poppins 600, Poppins 700, Poppins 800
+sfx.wav: 47 events
+frame 0/2119
+frame 300/2119
+frame 600/2119
+frame 900/2119
+frame 1200/2119
+frame 1500/2119
+frame 1800/2119
+frame 2100/2119
+page errors: []
+OK -> C:\Users\Administrator\Desktop\AISales_agent_team\agent\video\reel_cartoon\renders\detailing_test_v0.mp4 (18.4 MB)
+OK small -> C:\Users\Administrator\Desktop\AISales_agent_team\agent\video\reel_cartoon\renders\detailing_test_v0_720.mp4 (7.4 MB)

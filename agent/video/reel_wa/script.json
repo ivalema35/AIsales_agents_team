@@ -1,0 +1,56 @@
+{
+  "_about": "WhatsApp automation reel (generic, 30-45 s). Har phrase = ek awaaz ka tukda = ek screen-beat. scene = jo phrases ek screen share karte hain. Copy rules: koi price, guarantee, 'free', 'instant' nahi; 'lagbhag ek minute'.",
+  "voice": "hi-IN-MadhurNeural",
+  "rate": "+8%",
+  "gap_in_scene": 0.16,
+  "gap_between_scenes": 0.3,
+  "tail": 1.6,
+  "scenes": [
+    {
+      "id": "hook",
+      "phrases": [
+        "सोचिए, रात के ग्यारह बजे आपके WhatsApp पर एक enquiry आई.",
+        "आपने reply किया... अगली सुबह.",
+        "तब तक? Customer किसी और से बात कर चुका था."
+      ]
+    },
+    {
+      "id": "promise",
+      "phrases": [
+        "अब हर enquiry को लगभग एक मिनट में, automatic WhatsApp reply मिलता है."
+      ]
+    },
+    {
+      "id": "how",
+      "phrases": [
+        "Reply में details भेजता है,",
+        "तीन छोटे सवाल पूछता है,",
+        "और visit या appointment का time तय करवाता है."
+      ]
+    },
+    {
+      "id": "objection",
+      "phrases": [
+        "अब आप सोच रहे होंगे, क्या customer को bot जैसा लगेगा?",
+        "बिलकुल नहीं!",
+        "Reply आपके अपने number से जाता है,",
+        "और आपकी team कभी भी chat में आ सकती है."
+      ]
+    },
+    {
+      "id": "board",
+      "phrases": [
+        "सारी enquiries एक list में दिखती हैं,",
+        "और जो customer तैयार है, वो सबसे ऊपर."
+      ]
+    },
+    {
+      "id": "cta",
+      "phrases": [
+        "Live demo देखना है?",
+        "तो WhatsApp पर YES लिखिए.",
+        "Demo आपके phone पर आ जाएगा."
+      ]
+    }
+  ]
+}

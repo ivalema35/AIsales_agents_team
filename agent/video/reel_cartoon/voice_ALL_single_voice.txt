@@ -1,0 +1,27 @@
+अरे यार... फिर वही सवाल. Coating का rate? PPF कितने का?
+<break time="2.0s" />
+Rate भेजा, photos भेजे... फिर कोई जवाब ही नहीं.
+<break time="2.0s" />
+पता ही नहीं चलता, कितने लोग पूछकर चले गए!
+<break time="2.0s" />
+रुको, रोहन! इसमें मदद हो सकती है.
+<break time="2.0s" />
+हम, आई वी इन्फोटेक, बनाते हैं एक simple page — जो आपका काम दिखाए, और booking आसान करे.
+<break time="2.0s" />
+उस page पर — car के size के हिसाब से packages,
+<break time="2.0s" />
+काम के before-after, Google reviews, और WhatsApp का book button.
+<break time="2.0s" />
+वाह! और customer button दबाए तो?
+<break time="2.0s" />
+WhatsApp खुलता है — message पहले से लिखा हुआ: कौन सी car, कौन सा package.
+<break time="2.0s" />
+साथ में आपका Google profile भी साफ़-सुथरा — photos, posts, और reviews के जवाब के draft.
+<break time="2.0s" />
+और हफ़्ते में एक list — कौन सी enquiry अभी book नहीं हुई.
+<break time="2.0s" />
+पर website बनवाने में तो time लगेगा...
+<break time="2.0s" />
+Website नहीं, सिर्फ़ एक page — setup हम करते हैं.
+<break time="2.0s" />
+देखना चाहेंगे? बस इस chat में 'हाँ' लिख दीजिए.

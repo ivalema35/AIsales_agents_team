@@ -1,0 +1,13 @@
+fonts loaded: Poppins 500, Poppins 600, Poppins 700, Poppins 800
+sfx.wav: 48 events
+frame 0/2012
+frame 300/2012
+frame 600/2012
+frame 900/2012
+frame 1200/2012
+frame 1500/2012
+frame 1800/2012
+loudness before: -20.18 LUFS -> loudnorm=I=-14
+page errors: []
+OK -> C:\Users\Administrator\Desktop\AISales_agent_team\agent\video\reel_cartoon\renders\detailing_hi_v1.mp4 (17.9 MB)
+OK small -> C:\Users\Administrator\Desktop\AISales_agent_team\agent\video\reel_cartoon\renders\detailing_hi_v1_720.mp4 (7.2 MB)

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Campaigns - Agent Console{% endblock %}
+{% block kicker %}{{ total }} campaign{{ '' if total == 1 else 's' }}{% endblock %}
+{% block header %}Campaigns{% endblock %}
+
+{% block main %}
+{% if not total %}
+<div class="tile glass empty">{{ icon('megaphone') }}<h3>No campaigns yet</h3>
+  <p>A campaign is one product aimed at one kind of business in one place. Nobody is contacted before you approve.</p>
+</div>
+{% else %}
+<nav class="seg wide" aria-label="Filter by status">
+  <a href="{{ url_for('campaigns') }}" {% if status == 'all' %}aria-current="true"{% endif %}>All <span class="count num">{{ total }}</span></a>
+  {% for s, k in counts.items() if k %}<a href="{{ url_for('campaigns', status=s) }}" {% if status == s %}aria-current="true"{% endif %}>{{ s|capitalize }} <span class="count num">{{ k }}</span></a>{% endfor %}
+</nav>
+
+<ul class="camp-list">
+  {% for c in cards %}
+  <li>
+    <a class="tile glass camp-card" href="{{ url_for('campaign_detail', cid=c.id) }}">
+      <div class="camp-top">
+        <h2>{{ c.name }}</h2>
+        <span class="chip {{ 'ok' if c.status == 'active' else 'neutral' }}">{{ c.status|capitalize }}</span>
+      </div>
+      <p class="muted small">{{ c.data.product }}{% if c.created %} - Started {{ c.created }}{% endif %}{% if c.last_sent %} - Last message {{ c.last_sent }}{% endif %}</p>
+      <dl class="nums">
+        <div><dt>Leads</dt><dd class="num">{{ c.n.all }}</dd></div>
+        <div><dt>Message sent</dt><dd class="num">{{ c.n.messaged }}</dd></div>
+        <div><dt>Delivered</dt><dd class="num">{{ c.n.delivered }}</dd></div>
+        <div><dt>Seen</dt><dd class="num">{{ c.n.seen }}</dd></div>
+        <div><dt>Replied</dt><dd class="num">{{ c.n.replied }}</dd></div>
+        <div><dt>Not messaged</dt><dd class="num">{{ c.n.new }}</dd></div>
+      </dl>
+    </a>
+  </li>
+  {% else %}
+  <li class="tile glass empty compact"><p>No {{ status }} campaigns.</p></li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}
